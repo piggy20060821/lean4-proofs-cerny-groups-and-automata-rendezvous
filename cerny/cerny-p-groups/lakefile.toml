@@ -1,0 +1,11 @@
+name = "CernyPGroups"
+version = "1.0.0"
+defaultTargets = ["CernyPGroups"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "CernyPGroups"

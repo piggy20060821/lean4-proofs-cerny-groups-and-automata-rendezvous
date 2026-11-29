@@ -1,0 +1,3123 @@
+{
+  "algebra": {
+    "coefficient": "81/242",
+    "cutoffs": [
+      "9/11",
+      "17/33"
+    ],
+    "n_range": [
+      4,
+      128
+    ],
+    "integer_rank_pairs": 254016
+  },
+  "rank_product": {
+    "n": 4,
+    "map_pairs": 52224,
+    "cut_inequality_with_two_doubles": 1728
+  },
+  "cases": [
+    {
+      "name": "C10",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ]
+      ],
+      "n": 10,
+      "strongly_connected": true,
+      "T3": 11,
+      "T4": 21,
+      "T4_word": "baaaaaaaaabaaaaaaaaab",
+      "r": 6,
+      "R": 4,
+      "L": 20,
+      "early_word": "baabaabaab",
+      "late_word": "baaabaabaabaabaaab",
+      "reachable_images_in_horizon": 338,
+      "early_typed_completion": {
+        "prefix": "baabaabaab",
+        "prefix_fibres": {
+          "0": [
+            3,
+            4
+          ],
+          "2": [
+            5,
+            6
+          ],
+          "4": [
+            7,
+            8
+          ],
+          "6": [
+            0,
+            9
+          ],
+          "7": [
+            1
+          ],
+          "8": [
+            2
+          ]
+        },
+        "double_images": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "suffix": "aaaaabaaaaaaaaab",
+        "word": "baabaabaabaaaaabaaaaaaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            7,
+            8,
+            9
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "4": [
+            3,
+            4
+          ],
+          "6": [
+            5,
+            6
+          ]
+        },
+        "actual_length": 26,
+        "bound": 38
+      },
+      "timed_cut": {
+        "p": "baaabaabaa",
+        "v": "baabaaab",
+        "q": 7,
+        "suffix_rank": 7,
+        "rank_bound": 8,
+        "bound": 55,
+        "original_late_fibres": {
+          "0": [
+            6,
+            7,
+            8
+          ],
+          "3": [
+            0,
+            1,
+            9
+          ],
+          "5": [
+            2,
+            3
+          ],
+          "7": [
+            4,
+            5
+          ]
+        },
+        "completion": {
+          "prefix": "baaabaabaa",
+          "prefix_fibres": {
+            "0": [
+              3
+            ],
+            "2": [
+              4,
+              5
+            ],
+            "4": [
+              6,
+              7
+            ],
+            "5": [
+              8
+            ],
+            "7": [
+              0,
+              9
+            ],
+            "8": [
+              1
+            ],
+            "9": [
+              2
+            ]
+          },
+          "double_images": [
+            2,
+            4,
+            7
+          ],
+          "suffix": "aaaaaaabaaaaaaaaab",
+          "word": "baaabaabaaaaaaaaabaaaaaaaaab",
+          "final_fibres": {
+            "0": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "1": [
+              8
+            ],
+            "3": [
+              0,
+              9
+            ],
+            "4": [
+              1
+            ],
+            "5": [
+              2
+            ],
+            "6": [
+              3
+            ]
+          },
+          "actual_length": 28,
+          "bound": 46
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 45,
+        "degree": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "pair": [
+          0,
+          9
+        ],
+        "prefix": "baaaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaaab",
+        "actual_length": 11,
+        "bound": "31"
+      },
+      "four_pairs": {
+        "good_pairs": 45,
+        "degree": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "pair": [
+          0,
+          9
+        ],
+        "prefix": "baaaaaaaaabaaaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaaabaaaaaaaaab",
+        "actual_length": 21,
+        "bound": "51"
+      }
+    },
+    {
+      "name": "C11",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          0
+        ]
+      ],
+      "n": 11,
+      "strongly_connected": true,
+      "T3": 12,
+      "T4": 23,
+      "T4_word": "baaaaaaaaaabaaaaaaaaaab",
+      "r": 7,
+      "R": 5,
+      "L": 22,
+      "early_word": "baabaabaab",
+      "late_word": "baabaabaabaabaab",
+      "reachable_images_in_horizon": 595,
+      "early_typed_completion": {
+        "prefix": "baabaabaab",
+        "prefix_fibres": {
+          "0": [
+            4,
+            5
+          ],
+          "2": [
+            6,
+            7
+          ],
+          "4": [
+            8,
+            9
+          ],
+          "6": [
+            0,
+            10
+          ],
+          "7": [
+            1
+          ],
+          "8": [
+            2
+          ],
+          "9": [
+            3
+          ]
+        },
+        "double_images": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "suffix": "aaaaaabaaaaaaaaaab",
+        "word": "baabaabaabaaaaaabaaaaaaaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            8,
+            9,
+            10
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "5": [
+            4,
+            5
+          ],
+          "7": [
+            6,
+            7
+          ]
+        },
+        "actual_length": 28,
+        "bound": 46
+      },
+      "timed_cut": {
+        "p": "baabaabaaba",
+        "v": "abaab",
+        "q": 7,
+        "suffix_rank": 9,
+        "rank_bound": 9,
+        "bound": 66,
+        "original_late_fibres": {
+          "0": [
+            0,
+            1,
+            10
+          ],
+          "2": [
+            2,
+            3
+          ],
+          "4": [
+            4,
+            5
+          ],
+          "6": [
+            6,
+            7
+          ],
+          "8": [
+            8,
+            9
+          ]
+        },
+        "completion": {
+          "prefix": "baabaabaaba",
+          "prefix_fibres": {
+            "1": [
+              4,
+              5
+            ],
+            "3": [
+              6,
+              7
+            ],
+            "5": [
+              8,
+              9
+            ],
+            "7": [
+              0,
+              10
+            ],
+            "8": [
+              1
+            ],
+            "9": [
+              2
+            ],
+            "10": [
+              3
+            ]
+          },
+          "double_images": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "suffix": "aaaaabaaaaaaaaaab",
+          "word": "baabaabaabaaaaaabaaaaaaaaaab",
+          "final_fibres": {
+            "0": [
+              0,
+              8,
+              9,
+              10
+            ],
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ],
+            "5": [
+              4,
+              5
+            ],
+            "7": [
+              6,
+              7
+            ]
+          },
+          "actual_length": 28,
+          "bound": 47
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 55,
+        "degree": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "pair": [
+          0,
+          10
+        ],
+        "prefix": "baaaaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaaaab",
+        "actual_length": 12,
+        "bound": "34"
+      },
+      "four_pairs": {
+        "good_pairs": 55,
+        "degree": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "pair": [
+          0,
+          10
+        ],
+        "prefix": "baaaaaaaaaabaaaaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaaaabaaaaaaaaaab",
+        "actual_length": 23,
+        "bound": "56"
+      }
+    },
+    {
+      "name": "C12",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          0
+        ]
+      ],
+      "n": 12,
+      "strongly_connected": true,
+      "T3": 13,
+      "T4": 25,
+      "T4_word": "baaaaaaaaaaabaaaaaaaaaaab",
+      "r": 8,
+      "R": 5,
+      "L": 24,
+      "early_word": "baabaabaab",
+      "late_word": "baaabaabaabaabaabaaab",
+      "reachable_images_in_horizon": 1048,
+      "early_typed_completion": {
+        "prefix": "baabaabaab",
+        "prefix_fibres": {
+          "0": [
+            5,
+            6
+          ],
+          "2": [
+            7,
+            8
+          ],
+          "4": [
+            9,
+            10
+          ],
+          "6": [
+            0,
+            11
+          ],
+          "7": [
+            1
+          ],
+          "8": [
+            2
+          ],
+          "9": [
+            3
+          ],
+          "10": [
+            4
+          ]
+        },
+        "double_images": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "suffix": "aaaaaaabaaaaaaaaaaab",
+        "word": "baabaabaabaaaaaaabaaaaaaaaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            9,
+            10,
+            11
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            4
+          ],
+          "6": [
+            5,
+            6
+          ],
+          "8": [
+            7,
+            8
+          ]
+        },
+        "actual_length": 30,
+        "bound": 55
+      },
+      "timed_cut": {
+        "p": "baaabaabaaba",
+        "v": "abaabaaab",
+        "q": 8,
+        "suffix_rank": 9,
+        "rank_bound": 9,
+        "bound": 67,
+        "original_late_fibres": {
+          "0": [
+            8,
+            9,
+            10
+          ],
+          "3": [
+            0,
+            1,
+            11
+          ],
+          "5": [
+            2,
+            3
+          ],
+          "7": [
+            4,
+            5
+          ],
+          "9": [
+            6,
+            7
+          ]
+        },
+        "completion": {
+          "prefix": "baaabaabaaba",
+          "prefix_fibres": {
+            "1": [
+              4,
+              5
+            ],
+            "3": [
+              6,
+              7
+            ],
+            "5": [
+              8,
+              9
+            ],
+            "6": [
+              10
+            ],
+            "8": [
+              0,
+              11
+            ],
+            "9": [
+              1
+            ],
+            "10": [
+              2
+            ],
+            "11": [
+              3
+            ]
+          },
+          "double_images": [
+            1,
+            3,
+            5,
+            8
+          ],
+          "suffix": "aaaaaaaabaaaaaaaaaaab",
+          "word": "baaabaabaabaaaaaaaaabaaaaaaaaaaab",
+          "final_fibres": {
+            "0": [
+              6,
+              7,
+              8,
+              9
+            ],
+            "1": [
+              10
+            ],
+            "3": [
+              0,
+              11
+            ],
+            "4": [
+              1
+            ],
+            "5": [
+              2
+            ],
+            "6": [
+              3
+            ],
+            "8": [
+              4,
+              5
+            ]
+          },
+          "actual_length": 33,
+          "bound": 57
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 66,
+        "degree": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "pair": [
+          0,
+          11
+        ],
+        "prefix": "baaaaaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaaaaab",
+        "actual_length": 13,
+        "bound": "37"
+      },
+      "four_pairs": {
+        "good_pairs": 66,
+        "degree": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "pair": [
+          0,
+          11
+        ],
+        "prefix": "baaaaaaaaaaabaaaaaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaaaaabaaaaaaaaaaab",
+        "actual_length": 25,
+        "bound": "67"
+      }
+    },
+    {
+      "name": "C4",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0
+        ]
+      ],
+      "n": 4,
+      "strongly_connected": true,
+      "T3": 5,
+      "T4": 9,
+      "T4_word": "baaabaaab",
+      "r": 2,
+      "R": 2,
+      "L": 8,
+      "early_word": "baab",
+      "late_word": "baab",
+      "reachable_images_in_horizon": 11,
+      "early_typed_completion": {
+        "prefix": "baab",
+        "prefix_fibres": {
+          "0": [
+            1,
+            2
+          ],
+          "2": [
+            0,
+            3
+          ]
+        },
+        "double_images": [
+          0,
+          2
+        ],
+        "suffix": "abaaab",
+        "word": "baababaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "actual_length": 10,
+        "bound": 10
+      },
+      "triple_pairs": {
+        "good_pairs": 6,
+        "degree": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "pair": [
+          0,
+          3
+        ],
+        "prefix": "baaa",
+        "suffix": "b",
+        "word": "baaab",
+        "actual_length": 5,
+        "bound": "9"
+      },
+      "four_pairs": {
+        "good_pairs": 4,
+        "degree": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "pair": [
+          0,
+          3
+        ],
+        "prefix": "baaabaaa",
+        "suffix": "b",
+        "word": "baaabaaab",
+        "actual_length": 9,
+        "bound": "13"
+      }
+    },
+    {
+      "name": "C5",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          0
+        ]
+      ],
+      "n": 5,
+      "strongly_connected": true,
+      "T3": 6,
+      "T4": 11,
+      "T4_word": "baaaabaaaab",
+      "r": 3,
+      "R": 2,
+      "L": 10,
+      "early_word": "baab",
+      "late_word": "baabaab",
+      "reachable_images_in_horizon": 20,
+      "early_typed_completion": {
+        "prefix": "baab",
+        "prefix_fibres": {
+          "0": [
+            2,
+            3
+          ],
+          "2": [
+            0,
+            4
+          ],
+          "3": [
+            1
+          ]
+        },
+        "double_images": [
+          0,
+          2
+        ],
+        "suffix": "aaaabaaaab",
+        "word": "baabaaaabaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "1": [
+            1
+          ]
+        },
+        "actual_length": 14,
+        "bound": 14
+      },
+      "triple_pairs": {
+        "good_pairs": 10,
+        "degree": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "prefix": "baaaa",
+        "suffix": "b",
+        "word": "baaaab",
+        "actual_length": 6,
+        "bound": "11"
+      },
+      "four_pairs": {
+        "good_pairs": 10,
+        "degree": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "pair": [
+          0,
+          4
+        ],
+        "prefix": "baaaabaaaa",
+        "suffix": "b",
+        "word": "baaaabaaaab",
+        "actual_length": 11,
+        "bound": "37/2"
+      }
+    },
+    {
+      "name": "C6",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          0
+        ]
+      ],
+      "n": 6,
+      "strongly_connected": true,
+      "T3": 7,
+      "T4": 13,
+      "T4_word": "baaaaabaaaaab",
+      "r": 4,
+      "R": 2,
+      "L": 12,
+      "early_word": "baab",
+      "late_word": "baaabaabaaab",
+      "reachable_images_in_horizon": 35,
+      "early_typed_completion": {
+        "prefix": "baab",
+        "prefix_fibres": {
+          "0": [
+            3,
+            4
+          ],
+          "2": [
+            0,
+            5
+          ],
+          "3": [
+            1
+          ],
+          "4": [
+            2
+          ]
+        },
+        "double_images": [
+          0,
+          2
+        ],
+        "suffix": "aaaaabaaaaab",
+        "word": "baabaaaaabaaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "actual_length": 16,
+        "bound": 19
+      },
+      "timed_cut": {
+        "p": "baaaba",
+        "v": "abaaab",
+        "q": 4,
+        "suffix_rank": 4,
+        "rank_bound": 4,
+        "bound": 21,
+        "original_late_fibres": {
+          "0": [
+            2,
+            3,
+            4
+          ],
+          "3": [
+            0,
+            1,
+            5
+          ]
+        },
+        "completion": {
+          "prefix": "baaaba",
+          "prefix_fibres": {
+            "1": [
+              2,
+              3
+            ],
+            "2": [
+              4
+            ],
+            "4": [
+              0,
+              5
+            ],
+            "5": [
+              1
+            ]
+          },
+          "double_images": [
+            1,
+            4
+          ],
+          "suffix": "abaaaaabaaaaab",
+          "word": "baaabaabaaaaabaaaaab",
+          "final_fibres": {
+            "0": [
+              0,
+              1,
+              2,
+              3,
+              5
+            ],
+            "1": [
+              4
+            ]
+          },
+          "actual_length": 20,
+          "bound": 21
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 15,
+        "degree": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "pair": [
+          0,
+          5
+        ],
+        "prefix": "baaaaa",
+        "suffix": "b",
+        "word": "baaaaab",
+        "actual_length": 7,
+        "bound": "13"
+      },
+      "four_pairs": {
+        "good_pairs": 15,
+        "degree": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "pair": [
+          0,
+          5
+        ],
+        "prefix": "baaaaabaaaaa",
+        "suffix": "b",
+        "word": "baaaaabaaaaab",
+        "actual_length": 13,
+        "bound": "25"
+      }
+    },
+    {
+      "name": "C7",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          0
+        ]
+      ],
+      "n": 7,
+      "strongly_connected": true,
+      "T3": 8,
+      "T4": 15,
+      "T4_word": "baaaaaabaaaaaab",
+      "r": 4,
+      "R": 3,
+      "L": 14,
+      "early_word": "baabaab",
+      "late_word": "baabaabaab",
+      "reachable_images_in_horizon": 62,
+      "early_typed_completion": {
+        "prefix": "baabaab",
+        "prefix_fibres": {
+          "0": [
+            2,
+            3
+          ],
+          "2": [
+            4,
+            5
+          ],
+          "4": [
+            0,
+            6
+          ],
+          "5": [
+            1
+          ]
+        },
+        "double_images": [
+          0,
+          2,
+          4
+        ],
+        "suffix": "aaaabaaaaaab",
+        "word": "baabaabaaaabaaaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "1": [
+            1
+          ],
+          "3": [
+            2,
+            3
+          ]
+        },
+        "actual_length": 19,
+        "bound": 22
+      },
+      "triple_pairs": {
+        "good_pairs": 21,
+        "degree": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "pair": [
+          0,
+          6
+        ],
+        "prefix": "baaaaaa",
+        "suffix": "b",
+        "word": "baaaaaab",
+        "actual_length": 8,
+        "bound": "37/2"
+      },
+      "four_pairs": {
+        "good_pairs": 21,
+        "degree": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "pair": [
+          0,
+          6
+        ],
+        "prefix": "baaaaaabaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaabaaaaaab",
+        "actual_length": 15,
+        "bound": "29"
+      }
+    },
+    {
+      "name": "C8",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          0
+        ]
+      ],
+      "n": 8,
+      "strongly_connected": true,
+      "T3": 9,
+      "T4": 17,
+      "T4_word": "baaaaaaabaaaaaaab",
+      "r": 5,
+      "R": 3,
+      "L": 16,
+      "early_word": "baabaab",
+      "late_word": "baaabaabaabaaab",
+      "reachable_images_in_horizon": 109,
+      "early_typed_completion": {
+        "prefix": "baabaab",
+        "prefix_fibres": {
+          "0": [
+            3,
+            4
+          ],
+          "2": [
+            5,
+            6
+          ],
+          "4": [
+            0,
+            7
+          ],
+          "5": [
+            1
+          ],
+          "6": [
+            2
+          ]
+        },
+        "double_images": [
+          0,
+          2,
+          4
+        ],
+        "suffix": "aaaaabaaaaaaab",
+        "word": "baabaabaaaaabaaaaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            5,
+            6,
+            7
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "4": [
+            3,
+            4
+          ]
+        },
+        "actual_length": 21,
+        "bound": 28
+      },
+      "timed_cut": {
+        "p": "baaabaab",
+        "v": "aabaaab",
+        "q": 5,
+        "suffix_rank": 6,
+        "rank_bound": 6,
+        "bound": 36,
+        "original_late_fibres": {
+          "0": [
+            4,
+            5,
+            6
+          ],
+          "3": [
+            0,
+            1,
+            7
+          ],
+          "5": [
+            2,
+            3
+          ]
+        },
+        "completion": {
+          "prefix": "baaabaab",
+          "prefix_fibres": {
+            "0": [
+              2,
+              3
+            ],
+            "2": [
+              4,
+              5
+            ],
+            "3": [
+              6
+            ],
+            "5": [
+              0,
+              7
+            ],
+            "6": [
+              1
+            ]
+          },
+          "double_images": [
+            0,
+            2,
+            5
+          ],
+          "suffix": "aaaaaaabaaaaaaab",
+          "word": "baaabaabaaaaaaabaaaaaaab",
+          "final_fibres": {
+            "0": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "1": [
+              6
+            ],
+            "3": [
+              0,
+              7
+            ],
+            "4": [
+              1
+            ]
+          },
+          "actual_length": 24,
+          "bound": 29
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 28,
+        "degree": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "pair": [
+          0,
+          7
+        ],
+        "prefix": "baaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaab",
+        "actual_length": 9,
+        "bound": "21"
+      },
+      "four_pairs": {
+        "good_pairs": 28,
+        "degree": [
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "pair": [
+          0,
+          7
+        ],
+        "prefix": "baaaaaaabaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaabaaaaaaab",
+        "actual_length": 17,
+        "bound": "37"
+      }
+    },
+    {
+      "name": "C9",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          0
+        ]
+      ],
+      "n": 9,
+      "strongly_connected": true,
+      "T3": 10,
+      "T4": 19,
+      "T4_word": "baaaaaaaabaaaaaaaab",
+      "r": 6,
+      "R": 4,
+      "L": 18,
+      "early_word": "baabaab",
+      "late_word": "baabaabaabaab",
+      "reachable_images_in_horizon": 192,
+      "early_typed_completion": {
+        "prefix": "baabaab",
+        "prefix_fibres": {
+          "0": [
+            4,
+            5
+          ],
+          "2": [
+            6,
+            7
+          ],
+          "4": [
+            0,
+            8
+          ],
+          "5": [
+            1
+          ],
+          "6": [
+            2
+          ],
+          "7": [
+            3
+          ]
+        },
+        "double_images": [
+          0,
+          2,
+          4
+        ],
+        "suffix": "aaaaaabaaaaaaaab",
+        "word": "baabaabaaaaaabaaaaaaaab",
+        "final_fibres": {
+          "0": [
+            0,
+            6,
+            7,
+            8
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ],
+          "3": [
+            3
+          ],
+          "5": [
+            4,
+            5
+          ]
+        },
+        "actual_length": 23,
+        "bound": 35
+      },
+      "timed_cut": {
+        "p": "baabaabaa",
+        "v": "baab",
+        "q": 6,
+        "suffix_rank": 7,
+        "rank_bound": 7,
+        "bound": 45,
+        "original_late_fibres": {
+          "0": [
+            0,
+            1,
+            8
+          ],
+          "2": [
+            2,
+            3
+          ],
+          "4": [
+            4,
+            5
+          ],
+          "6": [
+            6,
+            7
+          ]
+        },
+        "completion": {
+          "prefix": "baabaabaa",
+          "prefix_fibres": {
+            "0": [
+              3
+            ],
+            "2": [
+              4,
+              5
+            ],
+            "4": [
+              6,
+              7
+            ],
+            "6": [
+              0,
+              8
+            ],
+            "7": [
+              1
+            ],
+            "8": [
+              2
+            ]
+          },
+          "double_images": [
+            2,
+            4,
+            6
+          ],
+          "suffix": "aaaabaaaaaaaab",
+          "word": "baabaabaaaaaabaaaaaaaab",
+          "final_fibres": {
+            "0": [
+              0,
+              6,
+              7,
+              8
+            ],
+            "1": [
+              1
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              3
+            ],
+            "5": [
+              4,
+              5
+            ]
+          },
+          "actual_length": 23,
+          "bound": 37
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 36,
+        "degree": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "pair": [
+          0,
+          8
+        ],
+        "prefix": "baaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaab",
+        "actual_length": 10,
+        "bound": "47/2"
+      },
+      "four_pairs": {
+        "good_pairs": 36,
+        "degree": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "pair": [
+          0,
+          8
+        ],
+        "prefix": "baaaaaaaabaaaaaaaa",
+        "suffix": "b",
+        "word": "baaaaaaaabaaaaaaaab",
+        "actual_length": 19,
+        "bound": "83/2"
+      }
+    },
+    {
+      "name": "H5",
+      "letters": [
+        [
+          1,
+          0,
+          3,
+          4,
+          2
+        ],
+        [
+          0,
+          2,
+          1,
+          3,
+          1
+        ]
+      ],
+      "n": 5,
+      "strongly_connected": true,
+      "T3": 5,
+      "T4": 11,
+      "T4_word": "bbaabbabaab",
+      "r": 3,
+      "R": 2,
+      "L": 9,
+      "early_word": "baab",
+      "late_word": "baababaab",
+      "reachable_images_in_horizon": 13,
+      "triple_pairs": {
+        "good_pairs": 10,
+        "degree": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "pair": [
+          2,
+          4
+        ],
+        "prefix": "bbaa",
+        "suffix": "b",
+        "word": "bbaab",
+        "actual_length": 5,
+        "bound": "11"
+      },
+      "four_pairs": {
+        "good_pairs": 7,
+        "degree": [
+          4,
+          4,
+          2,
+          2,
+          2
+        ],
+        "pair": [
+          1,
+          3
+        ],
+        "prefix": "bbaabba",
+        "suffix": "baab",
+        "word": "bbaabbabaab",
+        "actual_length": 11,
+        "bound": "35/2"
+      }
+    },
+    {
+      "name": "K6",
+      "letters": [
+        [
+          1,
+          2,
+          0,
+          4,
+          5,
+          3
+        ],
+        [
+          0,
+          3,
+          2,
+          1,
+          4,
+          1
+        ]
+      ],
+      "n": 6,
+      "strongly_connected": true,
+      "T3": 5,
+      "T4": 10,
+      "T4_word": "baabbabaab",
+      "r": 4,
+      "R": 3,
+      "L": 10,
+      "early_word": "baab",
+      "late_word": "baababaab",
+      "reachable_images_in_horizon": 16,
+      "triple_pairs": {
+        "good_pairs": 15,
+        "degree": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "pair": [
+          3,
+          5
+        ],
+        "prefix": "bbaa",
+        "suffix": "b",
+        "word": "bbaab",
+        "actual_length": 5,
+        "bound": "13"
+      }
+    },
+    {
+      "name": "Roman5",
+      "letters": [
+        [
+          0,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          4,
+          3,
+          2
+        ],
+        [
+          4,
+          1,
+          2,
+          3,
+          0
+        ]
+      ],
+      "n": 5,
+      "strongly_connected": true,
+      "T3": 5,
+      "T4": 10,
+      "T4_word": "bcabbabcab",
+      "r": 3,
+      "R": 2,
+      "L": 9,
+      "early_word": "bcab",
+      "late_word": "bcababcab",
+      "reachable_images_in_horizon": 14,
+      "triple_pairs": {
+        "good_pairs": 9,
+        "degree": [
+          3,
+          4,
+          4,
+          4,
+          3
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "prefix": "bbc",
+        "suffix": "ab",
+        "word": "bbcab",
+        "actual_length": 5,
+        "bound": "11"
+      },
+      "four_pairs": {
+        "good_pairs": 7,
+        "degree": [
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        "pair": [
+          1,
+          2
+        ],
+        "prefix": "bbcabba",
+        "suffix": "bcab",
+        "word": "bbcabbabcab",
+        "actual_length": 11,
+        "bound": "35/2"
+      }
+    },
+    {
+      "name": "Zhang3_0",
+      "letters": [
+        [
+          1,
+          0,
+          3,
+          4,
+          2,
+          8,
+          7,
+          0,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          7,
+          8,
+          6
+        ]
+      ],
+      "n": 9,
+      "strongly_connected": true,
+      "T3": 12,
+      "T4": 13,
+      "T4_word": "aabbabababbaa",
+      "r": 6,
+      "R": 3,
+      "L": 20,
+      "early_word": "aabaa",
+      "late_word": "aabababaabbabababbaa",
+      "reachable_images_in_horizon": 283,
+      "early_typed_completion": {
+        "prefix": "aabaa",
+        "prefix_fibres": {
+          "0": [
+            5,
+            8
+          ],
+          "1": [
+            0,
+            6
+          ],
+          "2": [
+            3
+          ],
+          "3": [
+            4
+          ],
+          "4": [
+            1,
+            7
+          ],
+          "5": [
+            2
+          ]
+        },
+        "double_images": [
+          0,
+          1,
+          4
+        ],
+        "suffix": "baaababbaa",
+        "word": "aabaabaaababbaa",
+        "final_fibres": {
+          "0": [
+            0,
+            1,
+            6,
+            7
+          ],
+          "1": [
+            4
+          ],
+          "3": [
+            3
+          ],
+          "4": [
+            5,
+            8
+          ],
+          "5": [
+            2
+          ]
+        },
+        "actual_length": 15,
+        "bound": 33
+      },
+      "timed_cut": {
+        "p": "aabababaabb",
+        "v": "abababbaa",
+        "q": 6,
+        "suffix_rank": 6,
+        "rank_bound": 6,
+        "bound": 39,
+        "original_late_fibres": {
+          "0": [
+            0,
+            3,
+            6,
+            8
+          ],
+          "1": [
+            1,
+            5,
+            7
+          ],
+          "4": [
+            2,
+            4
+          ]
+        },
+        "completion": {
+          "prefix": "aabababaabb",
+          "prefix_fibres": {
+            "1": [
+              4
+            ],
+            "2": [
+              3,
+              8
+            ],
+            "3": [
+              0,
+              6
+            ],
+            "4": [
+              1,
+              7
+            ],
+            "5": [
+              5
+            ],
+            "7": [
+              2
+            ]
+          },
+          "double_images": [
+            2,
+            3,
+            4
+          ],
+          "suffix": "bababbaa",
+          "word": "aabababaabbbababbaa",
+          "final_fibres": {
+            "0": [
+              0,
+              1,
+              6,
+              7
+            ],
+            "1": [
+              3,
+              8
+            ],
+            "2": [
+              2
+            ],
+            "3": [
+              4
+            ],
+            "5": [
+              5
+            ]
+          },
+          "actual_length": 19,
+          "bound": 39
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 30,
+        "degree": [
+          7,
+          7,
+          8,
+          8,
+          8,
+          6,
+          5,
+          5,
+          6
+        ],
+        "pair": [
+          4,
+          7
+        ],
+        "prefix": "aabaababa",
+        "suffix": "bbaa",
+        "word": "aabaabababbaa",
+        "actual_length": 13,
+        "bound": "47/2"
+      }
+    },
+    {
+      "name": "Zhang3_1",
+      "letters": [
+        [
+          1,
+          9,
+          3,
+          4,
+          2,
+          8,
+          7,
+          9,
+          5,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          7,
+          8,
+          6,
+          9
+        ]
+      ],
+      "n": 10,
+      "strongly_connected": true,
+      "T3": 13,
+      "T4": 14,
+      "T4_word": "aaabbabababbaa",
+      "r": 6,
+      "R": 4,
+      "L": 22,
+      "early_word": "aabababbaa",
+      "late_word": "aabababaabbabababbaa",
+      "reachable_images_in_horizon": 474,
+      "early_typed_completion": {
+        "prefix": "aabababbaa",
+        "prefix_fibres": {
+          "0": [
+            3,
+            8
+          ],
+          "1": [
+            0,
+            6
+          ],
+          "3": [
+            9
+          ],
+          "4": [
+            1,
+            7
+          ],
+          "5": [
+            5
+          ],
+          "9": [
+            2,
+            4
+          ]
+        },
+        "double_images": [
+          0,
+          1,
+          4,
+          9
+        ],
+        "suffix": "baaababbaa",
+        "word": "aabababbaabaaababbaa",
+        "final_fibres": {
+          "0": [
+            9
+          ],
+          "1": [
+            5
+          ],
+          "4": [
+            2,
+            4
+          ],
+          "5": [
+            3,
+            8
+          ],
+          "9": [
+            0,
+            1,
+            6,
+            7
+          ]
+        },
+        "actual_length": 20,
+        "bound": 38
+      },
+      "timed_cut": {
+        "p": "aabababaabba",
+        "v": "bababbaa",
+        "q": 6,
+        "suffix_rank": 7,
+        "rank_bound": 8,
+        "bound": 57,
+        "original_late_fibres": {
+          "0": [
+            5,
+            9
+          ],
+          "1": [
+            2,
+            4
+          ],
+          "4": [
+            3,
+            8
+          ],
+          "9": [
+            0,
+            1,
+            6,
+            7
+          ]
+        },
+        "completion": {
+          "prefix": "aabababaabba",
+          "prefix_fibres": {
+            "0": [
+              3,
+              8
+            ],
+            "2": [
+              9
+            ],
+            "3": [
+              1,
+              7
+            ],
+            "4": [
+              0,
+              6
+            ],
+            "8": [
+              5
+            ],
+            "9": [
+              2,
+              4
+            ]
+          },
+          "double_images": [
+            0,
+            3,
+            4,
+            9
+          ],
+          "suffix": "bababbaa",
+          "word": "aabababaabbabababbaa",
+          "final_fibres": {
+            "0": [
+              5,
+              9
+            ],
+            "1": [
+              2,
+              4
+            ],
+            "4": [
+              3,
+              8
+            ],
+            "9": [
+              0,
+              1,
+              6,
+              7
+            ]
+          },
+          "actual_length": 20,
+          "bound": 40
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 39,
+        "degree": [
+          8,
+          8,
+          9,
+          9,
+          9,
+          7,
+          6,
+          6,
+          7,
+          9
+        ],
+        "pair": [
+          4,
+          7
+        ],
+        "prefix": "aaabaababa",
+        "suffix": "bbaa",
+        "word": "aaabaabababbaa",
+        "actual_length": 14,
+        "bound": "31"
+      }
+    },
+    {
+      "name": "Zhang3_2",
+      "letters": [
+        [
+          1,
+          9,
+          3,
+          4,
+          2,
+          8,
+          7,
+          9,
+          5,
+          10,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          0,
+          7,
+          8,
+          6,
+          9,
+          10
+        ]
+      ],
+      "n": 11,
+      "strongly_connected": true,
+      "T3": 14,
+      "T4": 15,
+      "T4_word": "aaaabbabababbaa",
+      "r": 7,
+      "R": 5,
+      "L": 24,
+      "early_word": "aabababbaa",
+      "late_word": "aabababaabbabababbaa",
+      "reachable_images_in_horizon": 803,
+      "early_typed_completion": {
+        "prefix": "aabababbaa",
+        "prefix_fibres": {
+          "0": [
+            1,
+            7
+          ],
+          "1": [
+            9
+          ],
+          "3": [
+            10
+          ],
+          "4": [
+            0,
+            6
+          ],
+          "5": [
+            5
+          ],
+          "9": [
+            2,
+            4
+          ],
+          "10": [
+            3,
+            8
+          ]
+        },
+        "double_images": [
+          0,
+          4,
+          9,
+          10
+        ],
+        "suffix": "ababababbaa",
+        "word": "aabababbaaababababbaa",
+        "final_fibres": {
+          "0": [
+            9
+          ],
+          "1": [
+            2,
+            4
+          ],
+          "2": [
+            5
+          ],
+          "4": [
+            3,
+            8
+          ],
+          "9": [
+            0,
+            1,
+            6,
+            7
+          ],
+          "10": [
+            10
+          ]
+        },
+        "actual_length": 21,
+        "bound": 46
+      },
+      "timed_cut": {
+        "p": "aabababaabbab",
+        "v": "ababbaa",
+        "q": 7,
+        "suffix_rank": 8,
+        "rank_bound": 9,
+        "bound": 68,
+        "original_late_fibres": {
+          "0": [
+            3,
+            8
+          ],
+          "1": [
+            0,
+            6
+          ],
+          "4": [
+            2,
+            4
+          ],
+          "9": [
+            1,
+            7,
+            9
+          ],
+          "10": [
+            5,
+            10
+          ]
+        },
+        "completion": {
+          "prefix": "aabababaabbab",
+          "prefix_fibres": {
+            "1": [
+              0,
+              6
+            ],
+            "3": [
+              10
+            ],
+            "4": [
+              1,
+              7
+            ],
+            "5": [
+              9
+            ],
+            "6": [
+              5
+            ],
+            "9": [
+              2,
+              4
+            ],
+            "10": [
+              3,
+              8
+            ]
+          },
+          "double_images": [
+            1,
+            4,
+            9,
+            10
+          ],
+          "suffix": "baaababbaa",
+          "word": "aabababaabbabbaaababbaa",
+          "final_fibres": {
+            "0": [
+              5
+            ],
+            "1": [
+              3,
+              8
+            ],
+            "4": [
+              9
+            ],
+            "5": [
+              2,
+              4
+            ],
+            "9": [
+              0,
+              1,
+              6,
+              7
+            ],
+            "10": [
+              10
+            ]
+          },
+          "actual_length": 23,
+          "bound": 49
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 49,
+        "degree": [
+          9,
+          9,
+          10,
+          10,
+          10,
+          8,
+          7,
+          7,
+          8,
+          10,
+          10
+        ],
+        "pair": [
+          4,
+          7
+        ],
+        "prefix": "aaaabaababa",
+        "suffix": "bbaa",
+        "word": "aaaabaabababbaa",
+        "actual_length": 15,
+        "bound": "34"
+      }
+    },
+    {
+      "name": "charge4",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          1
+        ]
+      ],
+      "n": 4,
+      "strongly_connected": true,
+      "T3": 4,
+      "T4": 8,
+      "T4_word": "baaabaab",
+      "r": 2,
+      "R": 2,
+      "L": 7,
+      "early_word": "baab",
+      "late_word": "baab",
+      "reachable_images_in_horizon": 11,
+      "triple_pairs": {
+        "good_pairs": 5,
+        "degree": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "pair": [
+          0,
+          3
+        ],
+        "prefix": "baa",
+        "suffix": "b",
+        "word": "baab",
+        "actual_length": 4,
+        "bound": "9"
+      },
+      "four_pairs": {
+        "good_pairs": 4,
+        "degree": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "pair": [
+          2,
+          3
+        ],
+        "prefix": "baabaa",
+        "suffix": "ab",
+        "word": "baabaaab",
+        "actual_length": 8,
+        "bound": "12"
+      }
+    },
+    {
+      "name": "generalized9",
+      "letters": [
+        [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          3
+        ],
+        [
+          3,
+          4,
+          5,
+          1,
+          0,
+          2,
+          8,
+          0,
+          7
+        ]
+      ],
+      "n": 9,
+      "strongly_connected": true,
+      "T3": 7,
+      "T4": 10,
+      "T4_word": "bbaaabbabb",
+      "r": 5,
+      "R": 3,
+      "L": 15,
+      "early_word": "bbaaabb",
+      "late_word": "bbaaabaabbaaabb",
+      "reachable_images_in_horizon": 279,
+      "triple_pairs": {
+        "good_pairs": 33,
+        "degree": [
+          8,
+          7,
+          8,
+          7,
+          7,
+          8,
+          7,
+          7,
+          7
+        ],
+        "pair": [
+          1,
+          7
+        ],
+        "prefix": "bbaaaa",
+        "suffix": "abb",
+        "word": "bbaaaaabb",
+        "actual_length": 9,
+        "bound": "28"
+      }
+    },
+    {
+      "name": "mixed10",
+      "letters": [
+        [
+          1,
+          2,
+          6,
+          4,
+          7,
+          3,
+          5,
+          8,
+          9,
+          0
+        ],
+        [
+          7,
+          3,
+          4,
+          8,
+          4,
+          5,
+          0,
+          7,
+          3,
+          4
+        ]
+      ],
+      "n": 10,
+      "strongly_connected": true,
+      "T3": 1,
+      "T4": 4,
+      "T4_word": "baab",
+      "r": 3,
+      "R": 3,
+      "L": 10,
+      "early_word": "baab",
+      "late_word": "baab",
+      "reachable_images_in_horizon": 55,
+      "triple_pairs": {
+        "good_pairs": 35,
+        "degree": [
+          9,
+          8,
+          7,
+          6,
+          6,
+          6,
+          5,
+          7,
+          8,
+          8
+        ],
+        "pair": [
+          0,
+          7
+        ],
+        "prefix": "bbaa",
+        "suffix": "b",
+        "word": "bbaab",
+        "actual_length": 5,
+        "bound": "46"
+      }
+    },
+    {
+      "name": "sink1",
+      "letters": [
+        [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "n": 6,
+      "strongly_connected": false,
+      "T3": 2,
+      "T4": 3,
+      "T4_word": "aaa",
+      "r": 1,
+      "R": 1,
+      "L": 7,
+      "early_word": "aaaaa",
+      "late_word": "aaaaa",
+      "reachable_images_in_horizon": 6
+    },
+    {
+      "name": "sink2",
+      "letters": [
+        [
+          1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          0,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "n": 6,
+      "strongly_connected": false,
+      "T3": 2,
+      "T4": 3,
+      "T4_word": "aab",
+      "r": 1,
+      "R": 1,
+      "L": 7,
+      "early_word": "aaaab",
+      "late_word": "aaaab",
+      "reachable_images_in_horizon": 14
+    },
+    {
+      "name": "sink3",
+      "letters": [
+        [
+          1,
+          2,
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          1,
+          0,
+          3,
+          4,
+          5,
+          6
+        ]
+      ],
+      "n": 7,
+      "strongly_connected": false,
+      "T3": 2,
+      "T4": 3,
+      "T4_word": "aab",
+      "r": 1,
+      "R": 1,
+      "L": 8,
+      "early_word": "aabaab",
+      "late_word": "aabaab",
+      "reachable_images_in_horizon": 22
+    },
+    {
+      "name": "sink4",
+      "letters": [
+        [
+          1,
+          2,
+          3,
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          4,
+          5
+        ]
+      ],
+      "n": 6,
+      "strongly_connected": false,
+      "T3": 2,
+      "T4": 3,
+      "T4_word": "aab",
+      "r": 2,
+      "R": 2,
+      "L": 7,
+      "early_word": "baab",
+      "late_word": "baab",
+      "reachable_images_in_horizon": 15
+    },
+    {
+      "name": "six22",
+      "letters": [
+        [
+          2,
+          4,
+          5,
+          3,
+          1,
+          2
+        ],
+        [
+          3,
+          0,
+          2,
+          5,
+          4,
+          1
+        ]
+      ],
+      "n": 6,
+      "strongly_connected": true,
+      "T3": 8,
+      "T4": 11,
+      "T4_word": "abababbbaba",
+      "r": 4,
+      "R": 2,
+      "L": 13,
+      "early_word": "aba",
+      "late_word": "abbbababbbaba",
+      "reachable_images_in_horizon": 31,
+      "early_typed_completion": {
+        "prefix": "aba",
+        "prefix_fibres": {
+          "1": [
+            1
+          ],
+          "2": [
+            3,
+            4
+          ],
+          "4": [
+            2
+          ],
+          "5": [
+            0,
+            5
+          ]
+        },
+        "double_images": [
+          2,
+          5
+        ],
+        "suffix": "babbbaba",
+        "word": "abababbbaba",
+        "final_fibres": {
+          "2": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "4": [
+            1
+          ],
+          "5": [
+            2
+          ]
+        },
+        "actual_length": 11,
+        "bound": 18
+      },
+      "timed_cut": {
+        "p": "abbbaba",
+        "v": "bbbaba",
+        "q": 3,
+        "suffix_rank": 4,
+        "rank_bound": 4,
+        "bound": 22,
+        "original_late_fibres": {
+          "2": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "4": [
+            1,
+            2
+          ]
+        },
+        "completion": {
+          "prefix": "abbbaba",
+          "prefix_fibres": {
+            "2": [
+              1,
+              2
+            ],
+            "4": [
+              0,
+              5
+            ],
+            "5": [
+              3,
+              4
+            ]
+          },
+          "double_images": [
+            2,
+            4,
+            5
+          ],
+          "suffix": "bbbaba",
+          "word": "abbbababbbaba",
+          "final_fibres": {
+            "2": [
+              0,
+              3,
+              4,
+              5
+            ],
+            "4": [
+              1,
+              2
+            ]
+          },
+          "actual_length": 13,
+          "bound": 17
+        }
+      },
+      "triple_pairs": {
+        "good_pairs": 13,
+        "degree": [
+          4,
+          4,
+          5,
+          4,
+          5,
+          4
+        ],
+        "pair": [
+          3,
+          4
+        ],
+        "prefix": "aabbb",
+        "suffix": "aba",
+        "word": "aabbbaba",
+        "actual_length": 8,
+        "bound": "13"
+      }
+    },
+    {
+      "name": "tight10",
+      "letters": [
+        [
+          1,
+          2,
+          6,
+          4,
+          5,
+          3,
+          7,
+          8,
+          9,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          3,
+          4,
+          7,
+          6,
+          5,
+          8,
+          4
+        ]
+      ],
+      "n": 10,
+      "strongly_connected": true,
+      "T3": 1,
+      "T4": 5,
+      "T4_word": "baaab",
+      "r": 3,
+      "R": 3,
+      "L": 10,
+      "early_word": "bababab",
+      "late_word": "bababab",
+      "reachable_images_in_horizon": 107,
+      "triple_pairs": {
+        "good_pairs": 38,
+        "degree": [
+          7,
+          7,
+          7,
+          9,
+          9,
+          9,
+          7,
+          7,
+          7,
+          7
+        ],
+        "pair": [
+          2,
+          4
+        ],
+        "prefix": "babaaaaa",
+        "suffix": "b",
+        "word": "babaaaaab",
+        "actual_length": 9,
+        "bound": "46"
+      }
+    },
+    {
+      "name": "time4",
+      "letters": [
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          0
+        ]
+      ],
+      "n": 4,
+      "strongly_connected": true,
+      "T3": 4,
+      "T4": 8,
+      "T4_word": "ababbaba",
+      "r": 2,
+      "R": 2,
+      "L": 7,
+      "early_word": "aba",
+      "late_word": "aba",
+      "reachable_images_in_horizon": 9,
+      "triple_pairs": {
+        "good_pairs": 6,
+        "degree": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "pair": [
+          2,
+          3
+        ],
+        "prefix": "aab",
+        "suffix": "a",
+        "word": "aaba",
+        "actual_length": 4,
+        "bound": "9"
+      },
+      "four_pairs": {
+        "good_pairs": 3,
+        "degree": [
+          1,
+          3,
+          1,
+          1
+        ],
+        "pair": [
+          0,
+          1
+        ],
+        "prefix": "aabaabb",
+        "suffix": "aba",
+        "word": "aabaabbaba",
+        "actual_length": 10,
+        "bound": "12"
+      }
+    }
+  ]
+}
