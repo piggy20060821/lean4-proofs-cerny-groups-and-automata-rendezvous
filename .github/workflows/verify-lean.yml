@@ -1,0 +1,53 @@
+name: Verify Lean proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          build: true
+          use-github-cache: false
+          use-mathlib-cache: true
+          lake-package-directory: cerny/five-open-problems
+      - name: Check the main theorems for unapproved axioms
+        working-directory: cerny/five-open-problems
+        shell: bash
+        run: |
+          lake env lean --stdin <<'LEAN'
+          import Lean
+          import CernyOpenProblems
+
+          open Lean Elab Command
+
+          run_cmd do
+            let allowed : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+            for theoremName in #[
+              ``CernyOpenProblems.Round17.CircularPlane.no_one_dimensional_submodule,
+              ``CernyOpenProblems.Round17.QuasiSimpleFamily.examples,
+              ``CernyOpenProblems.Round17.QuasiSimpleFamily.state_count,
+              ``CernyOpenProblems.Round17.QuasiSimpleFamily.no_faithful_full_matrix,
+              ``Cerny67.Rodaro.reset_packing_bound,
+              ``Cerny67.Rodaro.open_problem_one,
+              ``Cerny77.RationalFamily.rational_family,
+              ``Cerny77.RationalFamily.unbounded
+            ] do
+              let axioms ← collectAxioms theoremName
+              for axiomName in axioms do
+                unless allowed.contains axiomName do
+                  throwError m!"{theoremName} uses an unapproved axiom: {axiomName}"
+              logInfo m!"{theoremName} uses only permitted axioms: {axioms}"
+          LEAN
