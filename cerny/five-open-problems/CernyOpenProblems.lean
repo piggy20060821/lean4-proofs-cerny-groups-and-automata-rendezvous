@@ -2,6 +2,8 @@ import CernyOpenProblems.Round17.CircularPlane
 import CernyOpenProblems.Round17.FullMatrix
 import CernyOpenProblems.Round67.Rodaro
 import CernyOpenProblems.Round77.RationalFamily
+import CernyOpenProblems.MinimumSinkAutomata.MinimumSinkWitness
+import CernyOpenProblems.MinimumSinkAutomata.LadderProbes
 
 #print axioms CernyOpenProblems.Round17.CircularPlane.no_one_dimensional_submodule
 #print axioms CernyOpenProblems.Round17.QuasiSimpleFamily.examples

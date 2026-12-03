@@ -1,6 +1,6 @@
 # Lean proofs on automata and finite matrix semigroups
 
-The results here concern four open questions and a stronger counterexample family for a fifth question related to the Černý conjecture. The general conjecture is outside the scope of these proofs.
+These Lean proofs concern questions about synchronizing automata and finite matrix semigroups related to the Černý conjecture. The general conjecture is outside the scope of these proofs.
 
 | Source question | Result | Main Lean declarations |
 | --- | --- | --- |
@@ -11,6 +11,10 @@ The results here concern four open questions and a stronger counterexample famil
 | Kiefer and Ryzhikov, [*The asymptotic size of finite irreducible semigroups of rational matrices*, Section 2](https://arxiv.org/html/2601.01236v3#S2), also [STACS 2026](https://doi.org/10.4230/LIPIcs.STACS.2026.60) | Two rational generators yield a finite matrix monoid and exact cubic shortest zero-product length along dimensions `d = 6m`. The theorem for arbitrary finite rational matrix semigroups has no uniform quadratic bound. Historical attribution follows Kiefer and Ryzhikov. | `Cerny77.RationalFamily.rational_family`, `unbounded` |
 
 Example 7.11 has a proper congruence, so its natural two-dimensional augmentation representation has an invariant line. It also has a nonconstant nonidentity transformation, whose action on augmentation space is nonscalar. Its algebra has dimension at least two and at most three, which rules out a full matrix algebra. The formal counterexample in this package addresses the stronger strongly connected setting.
+
+## Minimum sink synchronizing automata
+
+The [verification notes and source files](CernyOpenProblems/MinimumSinkAutomata/README.md) describe a three-state counterexample to uniqueness of a minimum sink automaton and the scope of the accompanying probe lemmas.
 
 ## Replay
 
@@ -26,4 +30,4 @@ The toolchain is Lean 4.35.0. The lockfile records the exact Mathlib and depende
 
 In Round 17 the word action uses left-to-right reading. A congruence stable under the two letters is stable under every word. The matrix statement explicitly encodes equality and multiplication in the reset Rees quotient using words. In Round 67 the hypothesis on `r` is that it lower-bounds every nonconstant word's rank, so it applies in particular to the former-rank. In Round 77 the finite set is the range over all words, including the empty word. Removing the empty word still gives a finite semigroup and preserves the shortest positive zero-product length.
 
-Research and formalization prepared by Xinping Su with assistance from Codex. The package draws on research rounds 17, 67 and 77. The source question labels refer to the cited versions.
+Research and formalization prepared by Xinping Su with assistance from Codex. The source question labels refer to the cited versions.
