@@ -49,7 +49,7 @@ Dubuc~\cite{dubuc} proved the square bound for a full cycle. Steinberg~\cite[The
 \section{Two extension estimates}
 Write \(xw\) for the result of reading a word \(w\) from \(x\), from left to right, and put \(w^{-1}(S)=\{x:xw\in S\}\). A word \emph{extends} \(S\) if \(|w^{-1}(S)|>|S|\). Write \(D\) for the maximum, over \(g\in G\), of the least length of a word over the translation letters that acts as left multiplication by \(g\). Positive words suffice, since in a finite group each inverse is a nonnegative power of its generator. Throughout the proof lengths count letters in the given alphabet.
 
-We give an orbit-counting proof of the spanning step for a transitive action. Compare Thompson~\cite[Lemma~2]{pg} for the regular case and his \texttt{Spanning.lean}~\cite{action} for the transitive case.
+The orbit-counting proof below also appears in Thompson's \texttt{Spanning.lean}~\cite{action} for transitive actions. His note~\cite[Lemma~2]{pg} gives a group-algebra proof in the regular case.
 
 \begin{lemma}\label{lem:module}
 Let a finite \(p\)-group act transitively on a finite set \(X\). If \(S\subseteq X\) and \(p\nmid |S|\), then the indicators of the translates \(gS\) span \(\Fp^X\).
@@ -86,7 +86,7 @@ Since \(\ker L\) has dimension \(n-1\), at least one of the displayed generating
 \end{proof}
 
 \section{Diameter and the total length}
-The following weaker form of the coset estimate in Thompson~\cite[Lemma~5]{pg} suffices for pairing. It is stated for a specified generator.
+Thompson~\cite[Lemma~5]{pg} uses the following coset argument for noncyclic groups. For pairing, the coarser bound \(D\le n/2\) suffices.
 
 \begin{lemma}\label{lem:diam}
 If \(A\) contains an element \(a\) of order \(h\) with \(1<h<n\), then
@@ -126,9 +126,9 @@ The accompanying \href{https://github.com/piggy20060821/lean4-proofs-cerny-group
 I thank Benjamin Steinberg for alerting me to John Thompson's related proof and for putting us in touch.
 
 \paragraph{AI disclosure.}
-OpenAI Codex assisted with problem selection, the mathematical argument, the manuscript, the Lean formalization and the attribution correction. It helped construct the pairing argument in this presentation and ran the formal checks.
+OpenAI Codex helped select the problem, developed the short-extension and pairing arguments for this presentation, drafted the manuscript, wrote the local Lean formalization, ran the checks and assisted with this attribution correction. No human verification of the revisions or the Lean code is claimed.
 
-\begingroup\small
+\begingroup\small\raggedright
 \begin{thebibliography}{9}
 \bibitem{pg}
 J. Thompson, \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/4a50637ff8104272ece4eb07ddc585c41929c3ee/paper/pgroup_cerny.pdf}{\emph{Finite \(p\)-groups are \Cerny{} groups}}, November 2026, historical note, Theorem~1, Lemmas~2, 3 and~5, and Proposition~4.
@@ -137,7 +137,7 @@ J. Thompson, \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob
 \bibitem{action}
 J. Thompson, \emph{Regular clusters and the \Cerny{} bound}, Lean sources, 30 November 2026, commit \href{https://github.com/empath-nirvana/cerny-regular-clusters/commit/6ada23b4160cb8664a949b4fc0df6e8fb6845185}{\texttt{6ada23b}}.
 \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean\#L304-L325}{\texttt{Cerny.PGroup.reset\_bound\_of\_pgroup\_action}} in \texttt{Extension.lean}, lines 304--325.
-See also \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Spanning.lean}{\texttt{Spanning.lean}}.
+See also \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Spanning.lean\#L28-L105}{\texttt{Spanning.lean}}.
 \bibitem{dubuc}
 L. Dubuc, Sur les automates circulaires et la conjecture de \v{C}ern\'y,
 \emph{RAIRO Inform. Th\'eor. Appl.} \textbf{32} (1998), 21--34.

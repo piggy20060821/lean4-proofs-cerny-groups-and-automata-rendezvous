@@ -34,4 +34,4 @@ The last command prints the axiom dependencies of both main theorems. The checke
 
 The modular orbit argument is in [ModularOrbit.lean](CernyPGroups/ModularOrbit.lean). The expansion cost bounds are in [FastPrice.lean](CernyPGroups/FastPrice.lean) and [LongPrice.lean](CernyPGroups/LongPrice.lean). The diameter and amortization arguments are in [CayleyDiameter.lean](CernyPGroups/CayleyDiameter.lean) and [PGroupSquare.lean](CernyPGroups/PGroupSquare.lean). The full-cycle case uses the included single-cluster development.
 
-OpenAI Codex assisted with the mathematical argument, the manuscript and the formalization.
+OpenAI Codex helped develop the arguments, drafted the regular-action paper and most of the transitive-action note, wrote the local Lean proofs, ran the checks and assisted with the attribution corrections. No human verification of the revisions or the Lean code is claimed.
