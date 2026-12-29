@@ -1,0 +1,47 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+compiling CernyPGroups ffae06dcabbbc994c836fca074ad60fc2ae2dfedbff11b9b3de7d2d79f9e53be
+'Cerny71.AllPGroups.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cerny71.TransitiveCost.budget {A G Q : Type} [Group G] [Fintype G] [Fintype Q] [DecidableEq Q] [MulAction G Q] {p : ℕ}
+  [Fact (Nat.Prime p)] (δ : A → Q → Q) (D : ℕ) (hG : IsPGroup p G) (trans : ∀ (x y : Q), ∃ g, g • x = y)
+  (realize : ∀ (g : G), ∃ v, v.length ≤ D ∧ ∀ (x : Q), LivePairs53.run δ v x = g • x) (large : 2 ≤ Fintype.card Q)
+  (sync : ∃ w q, ∀ (x : Q), LivePairs53.run δ w x = q) :
+  ∃ w z, w.length ≤ 1 + (Fintype.card Q - 2) * (D + 1 + (Fintype.card Q - 1) / p) ∧ ∀ (x : Q), LivePairs53.run δ w x = z
+'Cerny71.TransitiveCost.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiled 36 modules
+replayed CernyPGroups.OddCycleSpan
+replayed CernyPGroups.AnnularShape
+replayed CernyPGroups.ModularOrbit
+replayed CernyPGroups.PencilLayer
+replayed CernyPGroups.AnchorCoordinates
+replayed CernyPGroups.LivePairs
+replayed CernyPGroups.FixedCycles
+replayed CernyPGroups.PencilWords
+replayed CernyPGroups.RelativeCut
+replayed CernyPGroups.CycleRank
+replayed CernyPGroups.EnumerateCycle
+replayed CernyPGroups.PencilDescent
+replayed CernyPGroups.SuffixLibrary
+replayed CernyPGroups.SinkSquare
+replayed CernyPGroups.AnchorCharpoly
+replayed CernyPGroups.FunctionalCharpoly
+replayed CernyPGroups.PencilExtension
+replayed CernyPGroups.Redistribution
+replayed CernyPGroups.LongPrice
+replayed CernyPGroups.CayleyDiameter
+replayed CernyPGroups.BinarySquareBridge
+replayed CernyPGroups.PhysicalPencil
+replayed CernyPGroups.ShortLoops
+replayed CernyPGroups.FixedReturn
+replayed CernyPGroups.SupportDynamics
+replayed CernyPGroups.PhysicalBudget
+replayed CernyPGroups.CycleExtension
+replayed CernyPGroups.ExpansionPrice
+replayed CernyPGroups.SingleCluster
+replayed CernyPGroups.AmortizedCuts
+replayed CernyPGroups.FastPrice
+replayed CernyPGroups.FullOrder
+replayed CernyPGroups.PGroupSquare
+replayed CernyPGroups.TransitiveCost
+replayed CernyPGroups.AllPGroups
+replayed CernyPGroups
+Kernel replay complete 36
