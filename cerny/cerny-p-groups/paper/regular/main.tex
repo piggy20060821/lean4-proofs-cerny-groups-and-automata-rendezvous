@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[hmargin=1in,vmargin=0.80in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Cerny}{\v{C}ern\'y}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pre}[2]{#1^{-1}(#2)}
+\hypersetup{pdftitle={Every finite p-group is a Cerny group},pdfauthor={Xinping Su}}
+\begin{document}
+\begin{center}
+{\LARGE Every finite \(p\)-group is a \Cerny{} group\par}
+\vspace{.6em}
+{\large Xinping Su}\\[3pt]
+{\small Independent researcher, Wuhan, China \quad
+\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}}\\[3pt]
+{\small\href{mailto:13124268021@163.com}{13124268021@163.com} \quad Attribution corrected 29 December 2026}
+\end{center}
+\begin{abstract}
+We give a paired-extension proof of John Thompson's finite \(p\)-group theorem. Let \(G\) be a group of order \(n=p^e\), with \(p\) prime. A synchronizing automaton on \(G\) containing translations by a generating set has a reset word of length at most \((n-1)^2\), with no restrictions on the other letters. When a nonempty proper set has size divisible by \(p\), an extension either gains at least two states or leaves a set that can be extended cheaply. We compare this pairing argument with Thompson's count of exceptional sizes and his Lean theorem for general transitive actions. The regular-action proof is formalized in Lean~4.
+\end{abstract}
+\noindent\textbf{Keywords.} Synchronizing automata, finite \(p\)-groups, reset words, Cayley graphs.\\
+\textbf{MSC 2020.} 68Q45, 20D15, 20B05.
+
+\section{Introduction}
+A word in the alphabet of a finite deterministic automaton is a \emph{reset word} if it sends all states to one state. The \Cerny{} conjecture asks whether every synchronizing \(n\)-state automaton has a reset word of length at most \((n-1)^2\). In the terminology of Steinberg~\cite{steinberg}, a finite group \(G\) of order \(n\) is a \emph{\Cerny{} group} if this bound holds for every synchronizing automaton on \(G\) whose alphabet contains the translations associated to a generating set of \(G\). The quantifier ranges over all generating sets. Additional letters may be arbitrary transformations.
+
+\begin{theorem}[Thompson~{\cite[Theorem~1]{pg}}, square bound]\label{thm:main}
+Let \(p\) be prime and let \(G\) have order \(n=p^e\), with \(e\geq 1\). Suppose the alphabet contains the maps \(x\mapsto ax\), for \(a\) in a generating set \(A\) of \(G\). If the automaton is synchronizing, it has a reset word of length at most \((n-1)^2\).
+\end{theorem}
+
+In particular the theorem applies to nonabelian \(p\)-groups. Left and right translations give equivalent formulations by relabelling states via inversion and inverting the generators. The group of order one satisfies the bound by the empty word.
+
+\paragraph{Attribution and scope.}
+John Thompson's note~\cite{pg} proves this theorem. Its Lemmas~2 and~3 give modular spanning and the short extension. Proposition~4 counts the exceptional sizes and Lemma~5 bounds the diameter. For noncyclic groups his Theorem~1 gives
+\[
+ 1+(n-2)(2n/p+p-2),
+\]
+which improves the square bound for odd \(p\). The earlier versions of this paper did not cite these results directly. This revision corrects that omission. It retains the proof by pairing extensions and the accompanying Lean development. No priority is claimed.
+
+Thompson's regular-cluster theorem~\cite[Theorem~1.2]{cluster} gives the square bound for \emph{every} finite group in its regular action by taking the cluster to be the whole state set. His Lean proof~\cite{action} also gives a cost bound for nonregular transitive \(p\)-group actions. Section~\ref{sec:comparison} explains the distinction.
+
+Dubuc~\cite{dubuc} proved the square bound for a full cycle. Steinberg~\cite[Theorem~5.2]{steinberg} treated elementary abelian groups. See also Ara\'ujo, Cameron and Steinberg~\cite[\S9.2]{acs}.
+
+\section{Two extension estimates}
+Write \(xw\) for the result of reading a word \(w\) from \(x\), from left to right, and put \(w^{-1}(S)=\{x:xw\in S\}\). A word \emph{extends} \(S\) if \(|w^{-1}(S)|>|S|\). Write \(D\) for the maximum, over \(g\in G\), of the least length of a word over the translation letters that acts as left multiplication by \(g\). Positive words suffice, since in a finite group each inverse is a nonnegative power of its generator. Throughout the proof lengths count letters in the given alphabet.
+
+We give an orbit-counting proof of the spanning step for a transitive action. Compare Thompson~\cite[Lemma~2]{pg} for the regular case and his \texttt{Spanning.lean}~\cite{action} for the transitive case.
+
+\begin{lemma}\label{lem:module}
+Let a finite \(p\)-group act transitively on a finite set \(X\). If \(S\subseteq X\) and \(p\nmid |S|\), then the indicators of the translates \(gS\) span \(\Fp^X\).
+\end{lemma}
+\begin{proof}
+Let \(U\) be their common annihilator for the coordinate dot product. It is a \(G\)-invariant subspace. If \(U\ne0\), the cardinality of \(U\) is divisible by \(p\). Every nonsingleton orbit of \(G\) on \(U\) has cardinality divisible by \(p\). Consequently the number of fixed vectors is divisible by \(p\). One fixed vector is zero, so there is also a nonzero fixed vector. Transitivity on \(X\) makes this a constant vector with value \(c\ne0\). Its dot product with \(\one_S\) is \(c|S|\ne0\), a contradiction. Thus \(U=0\), which proves the assertion.
+\end{proof}
+
+\begin{lemma}[{\cite[Lemma~3]{pg}}]\label{lem:fast}
+Under the hypotheses of Theorem~\ref{thm:main}, every nonempty proper \(S\subset G\) with \(p\nmid |S|\) has an extension of length at most \(D+1\).
+\end{lemma}
+\begin{proof}
+There is a singular letter \(b\), since compositions of permutations are permutations. Write \(c(y)=|\{x:xb=y\}|\). The vector \(z(y)=c(y)-1\) in \(\Fp^G\) is nonzero, as \(b\) omits a state. By Lemma~\ref{lem:module}, for some \(g\) the integer \(B(g)=\sum_{s\in S}c(gs)\) differs from \(|S|\) modulo \(p\). On the other hand
+\[
+  \sum_{g\in G}B(g)=\sum_{s\in S}\sum_{g\in G}c(gs)=n|S|.
+\]
+The integers \(B(g)\) have mean \(|S|\) and are not all equal. Choose \(g\) with \(B(g)>|S|\). The word consisting of \(b\) followed by a word for left multiplication by \(g^{-1}\) takes exactly \(B(g)\) states into \(S\). Its length is at most \(1+D\).
+\end{proof}
+
+For the general estimate, compare the gap bound of Steinberg~\cite[Lemma~3.3]{steinberg} and its use in Thompson~\cite[Proposition~4]{pg}.
+
+\begin{lemma}\label{lem:slow}
+For any finite regular group of translations of directed diameter \(D\) contained as above in a synchronizing alphabet, every nonempty proper \(S\) has an extension of length at most \(D+n-1\).
+\end{lemma}
+\begin{proof}
+For \(g\in G\) put \(f_g(x)=\one_S(gx)-|S|/n\), a real-valued function on the states. For every \(x\) we have \(\sum_g f_g(x)=0\). Let
+\[
+ V_t=\operatorname{span}_{\mathbb R}
+ \{\,x\mapsto f_g(xu):g\in G,\ |u|\le t\,\},
+ \qquad L(f)=\sum_{x\in G} f(x).
+\]
+The space \(V_0\) has dimension at least one. If \(V_t=V_{t+1}\), pullback by every letter preserves \(V_t\), so all later spaces agree with it. Some \(V_t\) contains a function on which \(L\) is nonzero. Choose a reset word \(u\) ending at \(y\), and choose \(g\) with \(gy\in S\). The resulting function is the positive constant \(1-|S|/n\).
+Since \(\ker L\) has dimension \(n-1\), at least one of the displayed generating functions has nonzero sum with \(|u|\le n-1\). For this same \(u\), summing the readings \(L(x\mapsto f_g(xu))\) over all \(g\) gives zero. Thus one reading is strictly positive. Append to \(u\) a translation word for that \(g\). The resulting word extends \(S\).
+\end{proof}
+
+\section{Diameter and the total length}
+The following weaker form of the coset estimate in Thompson~\cite[Lemma~5]{pg} suffices for pairing. It is stated for a specified generator.
+
+\begin{lemma}\label{lem:diam}
+If \(A\) contains an element \(a\) of order \(h\) with \(1<h<n\), then
+\[
+ D\le h+n/h-2\le n/2.
+\]
+\end{lemma}
+\begin{proof}
+Put \(H=\langle a\rangle\). On the \(n/h\) left cosets of \(H\), the directed graph of left multiplication by the generators is strongly connected. A shortest path from \(H\) to \(gH\) has at most \(n/h-1\) edges. Its word acts by a group element \(v\) with \(vH=gH\), so \(g=va^j\) for some \(0\le j<h\). Reading \(j\) copies of the letter for \(a\) followed by that word acts by \(g\) on every state. The final inequality is equivalent to \((h-2)(n/h-2)\ge0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If a generator has order \(n\), its letter is a full cycle, and the result follows from Dubuc's theorem. Otherwise some generator has order strictly between \(1\) and \(n\), since \(G\) is nontrivial. Lemma~\ref{lem:diam} gives \(2D\le n\).
+
+Choose a singular letter and an output with at least two preimages. Starting with that singleton, read the letter backwards. This costs one letter and gives a set of size at least two. We now prepend words to enlarge the current inverse image. We group expansions so that each group of steps costs at most \(n\) times its net increase in size.
+
+At size \(k\) with \(p\nmid k\), Lemma~\ref{lem:fast} gives an increase of at least one at cost \(D+1\le n\). At size \(k\) divisible by \(p\), apply Lemma~\ref{lem:slow}. If the increase is at least two, its cost \(D+n-1\) is at most \(2n\). If the increase is exactly one, the new size \(k+1\) is prime to \(p\). It is still below \(n\), since \(p\mid n\) and \(k<n\). Use Lemma~\ref{lem:fast} at once. These two extensions together gain at least two states at cost
+\[
+ (D+n-1)+(D+1)=n+2D\le 2n.
+\]
+The sizes strictly increase, so this procedure reaches \(G\). Prepending each extension gives an actual word whose inverse image of the initial singleton is \(G\). The total cost is at most \(1+n(n-2)=(n-1)^2\).
+\end{proof}
+
+\section{Comparison with Thompson's bound}\label{sec:comparison}
+The pairing proof pays at most \(n\) per state gained. Thompson~\cite[Proposition~4]{pg} instead counts the possible costs across the whole sequence. After the first letter, each size from \(2\) to \(n-1\) occurs at most once. At most \(n/p-1\) of these sizes are divisible by \(p\). Each costs at most \(n-2\) extra letters above the basic cost \(D+1\). The total is therefore at most
+\[
+ 1+(n-2)(D+1)+(n/p-1)(n-2)=1+(n-2)(D+n/p).
+\]
+If \(G\) is noncyclic, a nonidentity generator has order \(p\le h\le n/p\). The inequality \((h-p)(n/p-h)\ge0\) gives \(D\le h+n/h-2\le p+n/p-2\), yielding Thompson's stronger estimate from the introduction.
+
+Thompson's Lean theorem~\cite{action} gives the same cost formula when a finite \(p\)-group acts transitively on \(n\ge2\) states. Here \(n\) counts states, which may be fewer than the elements of the group. For each element one word of length at most \(D\) must realize its action simultaneously on every state. The formula gives the square bound when \(D\le n-n/p\). A large realization cost can make the estimate weaker.
+
+\paragraph{Formal verification.}
+The accompanying \href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/blob/d61a875e3cd6927cbc73780ea4ae0f51314bab6b/cerny/cerny-p-groups/CernyPGroups/AllPGroups.lean}{\texttt{Cerny71.AllPGroups.labelled}} proves Theorem~\ref{thm:main} for the regular action in Lean~4.35.0. It takes a labelling by \(G\), translation letters for a generating set and a synchronizing word, and returns a reset word over the original alphabet with the stated bound. The full-cycle branch uses the included one-cluster formalization. See Zhu~\cite{zhu}. The remaining branch pairs extensions as above. The \href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/tree/d61a875e3cd6927cbc73780ea4ae0f51314bab6b/cerny/cerny-p-groups}{source and build instructions} specify the mathlib revision.
+
+\paragraph{Acknowledgment.}
+I thank Benjamin Steinberg for alerting me to John Thompson's related proof and for putting us in touch.
+
+\paragraph{AI disclosure.}
+OpenAI Codex assisted with problem selection, the mathematical argument, the manuscript, the Lean formalization and the attribution correction. It helped construct the pairing argument in this presentation and ran the formal checks.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{pg}
+J. Thompson, \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/4a50637ff8104272ece4eb07ddc585c41929c3ee/paper/pgroup_cerny.pdf}{\emph{Finite \(p\)-groups are \Cerny{} groups}}, November 2026, historical note, Theorem~1, Lemmas~2, 3 and~5, and Proposition~4.
+\bibitem{cluster} J. Thompson, Regular clusters and the \Cerny{} bound. A proof by returns, free slots and adjugates, preprint (2026).
+\href{https://hexagonmath.org/2611.01512v2}{Hexagon 2611.01512v2}.
+\bibitem{action}
+J. Thompson, \emph{Regular clusters and the \Cerny{} bound}, Lean sources, 30 November 2026, commit \href{https://github.com/empath-nirvana/cerny-regular-clusters/commit/6ada23b4160cb8664a949b4fc0df6e8fb6845185}{\texttt{6ada23b}}.
+\href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean\#L304-L325}{\texttt{Cerny.PGroup.reset\_bound\_of\_pgroup\_action}} in \texttt{Extension.lean}, lines 304--325.
+See also \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Spanning.lean}{\texttt{Spanning.lean}}.
+\bibitem{dubuc}
+L. Dubuc, Sur les automates circulaires et la conjecture de \v{C}ern\'y,
+\emph{RAIRO Inform. Th\'eor. Appl.} \textbf{32} (1998), 21--34.
+\url{https://www.numdam.org/item/ITA_1998__32_1-3_21_0/}.
+\bibitem{steinberg}
+B. Steinberg, \Cerny{}'s conjecture and group representation theory,
+\emph{J. Algebraic Combin.} \textbf{31} (2010), 83--109.
+\url{https://arxiv.org/abs/0808.1429}.
+\bibitem{acs}
+J. Ara\'ujo, P. J. Cameron and B. Steinberg, Between primitive and 2-transitive:
+synchronization and its friends, \emph{EMS Surv. Math. Sci.}
+\textbf{4} (2017), 101--184.
+\url{https://ems.press/content/serial-article-files/36997}.
+\bibitem{zhu}
+Y. Zhu, The \Cerny{} conjecture for one-cluster automata via annular spectral descent,
+preprint (2026). \url{https://arxiv.org/abs/2607.19675}.
+\end{thebibliography}
+\endgroup
+\end{document}

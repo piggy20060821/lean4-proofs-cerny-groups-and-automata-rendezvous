@@ -10,9 +10,13 @@ If a finite p-group acts transitively on n ≥ 2 states of a synchronizing autom
 
 [Cerny71.TransitiveCost.budget](CernyPGroups/TransitiveCost.lean) proves the estimate in its equivalent floor form. The substitutions for D and the worked example are paper proofs. Run `python3 verification/check_action.py` for finite tests of that example.
 
-## Relation to the original preprint
+## Original regular-action preprint
 
-[Every finite p-group is a Černý group](https://arxiv.org/abs/2612.02492v2) treats the regular case. [John Thompson, Theorem 1.2](https://hexagonmath.org/pdf/2611.01512v2#page=3) covers its square bound for arbitrary finite groups. Thompson’s p-group note also gives the noncyclic diameter calculation. My earlier argument used paired enlargements. The acknowledgment to Benjamin Steinberg is retained.
+[Corrected PDF](paper/regular/Every-finite-p-group-is-a-Cerny-group.pdf) · [TeX](paper/regular/main.tex) · [Original arXiv record](https://arxiv.org/abs/2612.02492)
+
+The first three references in the corrected paper give Thompson’s finite p-group theorem, his regular-cluster theorem and his transitive-action Lean theorem. Section 4 compares the pairing argument with his count of exceptional sizes. No priority is claimed.
+
+[Every finite p-group is a Černý group](https://arxiv.org/abs/2612.02492v2) treats the regular case. [John Thompson, Theorem 1.2](https://hexagonmath.org/pdf/2611.01512v2#page=3) covers its square bound for arbitrary finite groups. Thompson’s p-group note also gives the noncyclic diameter calculation. The regular-action proof uses paired enlargements. The acknowledgment to Benjamin Steinberg is retained.
 
 Given a finite p-group of order n, use any generating set as translation letters in its regular action. Other letters may be arbitrary. If the automaton synchronizes, it has a reset word of length at most (n−1)². The entry point is [Cerny71.AllPGroups.labelled](CernyPGroups/AllPGroups.lean). Its conclusion constructs a word over the original alphabet. The trivial group is immediate by the empty word.
 
