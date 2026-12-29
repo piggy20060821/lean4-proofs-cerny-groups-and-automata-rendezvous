@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[hmargin=1in,vmargin=0.80in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Cerny}{\v{C}ern\'y}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pre}[2]{#1^{-1}(#2)}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rt}{\operatorname{rt}}
+\hypersetup{pdftitle={Reset lengths for transitive p-group actions},pdfauthor={Xinping Su}}
+\begin{document}
+\begin{center}
+{\LARGE Reset lengths for transitive \(p\)-group actions\par}
+\vspace{.7em}
+{\large Xinping Su}\\[3pt]
+Independent researcher, Wuhan, China\\[3pt]
+{\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\qquad
+\href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
+29 December 2026
+\end{center}
+\begin{abstract}
+Suppose a finite \(p\)-group acts transitively on the \(n\ge 2\) states of a synchronizing automaton and each group element acts by some word of length at most \(D\). We prove that a word of length at most \(1+(n-2)(D+n/p)\) resets the automaton. At most \(n/p-1\) of the inverse images we enlarge have size divisible by \(p\). At every other size a singular letter followed by a group word suffices. Counting the exceptional sizes gives a bound that also applies to nonregular actions. For the elementary abelian translation group of order \(n=p^e\) we may take \(D=e(p-1)\). A transitive action of degree \(p^2\) with nontrivial stabilizers gives a further application of order \(n^{3/2}\). Lean checks the general length estimate and the previous regular case.
+\end{abstract}
+\noindent\textbf{Keywords.} Synchronizing automata, reset threshold, permutation modules, finite \(p\)-groups.\\
+\textbf{MSC 2020.} 68Q45, 20B05, 20D15.
+
+\section{Introduction}
+In a complete deterministic automaton each letter of a finite alphabet is a map on a nonempty state set \(Q\). We read words from left to right, writing \(x(uv)=(xu)v\). A \emph{reset word} has the same output at every state. The automaton is \emph{synchronizing} if it has such a word, and its \emph{reset threshold} \(\rt\) is the minimum length of one. The \Cerny{} conjecture predicts \(\rt\le(n-1)^2\) for \(n=|Q|\).
+
+A group action supplies permutations with which to move a desired output set. The cost of these permutations matters. We count every original letter in a word implementing a group element. One word must agree with the action on \emph{all} states simultaneously. Knowing the shortest paths between individual states would not suffice.
+
+\begin{theorem}\label{thm:main}
+Let \(p\) be prime and let a finite \(p\)-group \(G\) act transitively on the \(n\ge2\) states of a synchronizing automaton. Suppose that for every \(g\in G\) there is a word \(v_g\) of length at most \(D\) with \(xv_g=gx\) for all \(x\in Q\). Then
+\[
+ \rt\le 1+(n-2)\bigl(D+1+\lfloor(n-1)/p\rfloor\bigr)
+      =1+(n-2)(D+n/p).
+\]
+In particular, \(D\le n-n/p\) suffices for the \Cerny{} bound.
+\end{theorem}
+The equality uses orbit--stabilizer, since \(n\) divides \(|G|\) and \(n>1\). We impose no rank restriction on the other letters. The bound is conditional on the cost \(D\), which can be large.
+
+\paragraph{Scope and earlier results.}
+A group acting transitively with trivial point stabilizers acts \emph{regularly}. In this case the states can be identified with the elements of the group. Steinberg~\cite[Theorem~5.2]{steinberg} proved the \Cerny{} bound for elementary abelian translation groups. See also~\cite[\S9.2]{acs}. Thompson's regular-cluster theorem~\cite[Theorem~1.2]{thompson} gives \((m-1)(n-1)+ms\), with cluster size \(m\) and tail length \(s\). For a regular permutation subalphabet on all states one takes \(m=n\) and \(s=0\), covering the regular conclusion of our earlier preprint~\cite{previous} for arbitrary finite groups. Inverting the state labels changes left translation by \(g\) to right translation by \(g^{-1}\). Zhu~\cite[Theorem~4]{transitive} gives \(2n^2-7n+7\) for a transitive permutation subalphabet when every letter has rank at least \(n-1\).
+
+The present revision retains the modular argument of~\cite{previous}. There we paired successive enlargements to prove the square bound. Here we count all sizes at which the modular argument might fail. The count yields the explicit term \(n/p\). It also removes the need for a regular action, since every point of a transitive action occurs equally often in a group average. Section~\ref{sec:apply} gives both a regular specialization and a nonregular family.
+
+\section{Enlarging an inverse image}
+A word \(u\) \emph{extends} \(S\subseteq Q\) when \(u^{-1}(S)=\{x:xu\in S\}\) has size greater than \(|S|\). Transitivity gives the identity
+\begin{equation}\label{avg}
+ \frac{1}{|G|}\sum_{g\in G} f(gx)=\frac1n\sum_{y\in Q}f(y)
+ \qquad(x\in Q)
+\end{equation}
+for each real-valued function \(f\), since every fiber of \(g\mapsto gx\) has size \(|G|/n\).
+
+\begin{lemma}\label{lem:module}
+Let a finite \(p\)-group act transitively on a finite set \(X\). If \(S\subseteq X\) and \(p\nmid |S|\), then the indicators of the translates \(gS\) span \(\Fp^X\).
+\end{lemma}
+\begin{proof}
+Let \(U\) be their common annihilator for the coordinate dot product. It is a \(G\)-invariant subspace. If \(U\ne0\), the cardinality of \(U\) is divisible by \(p\). Every nonsingleton orbit of \(G\) on \(U\) has cardinality divisible by \(p\). Consequently the number of fixed vectors is divisible by \(p\). One fixed vector is zero, so there is also a nonzero fixed vector. Transitivity on \(X\) makes this a constant vector with value \(c\ne0\). Its dot product with \(\one_S\) is \(c|S|\ne0\), a contradiction. Thus \(U=0\), which proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:fast}
+Under the hypotheses of Theorem~\ref{thm:main}, a proper subset \(S\subset Q\) with \(p\nmid |S|\) has an extension of length at most \(D+1\).
+\end{lemma}
+\begin{proof}
+Some letter \(b\) is singular, since a composition of permutations cannot reset \(Q\). Set \(c(y)=|\{x:xb=y\}|\). The vector \(c-\one\) in \(\Fp^Q\) is nonzero at any state omitted by \(b\). Lemma~\ref{lem:module} gives a translate \(gS\) on which its coordinate sum is nonzero. Thus \(B(g)=\sum_{s\in S}c(gs)\) differs from \(|S|\) modulo \(p\). By~\eqref{avg} and \(\sum_y c(y)=n\), the mean of \(B\) is \(|S|\). Some \(g\) therefore satisfies \(B(g)>|S|\). Exactly \(B(g)\) states enter \(S\) under \(b v_{g^{-1}}\).
+\end{proof}
+
+\begin{lemma}\label{lem:slow}
+Under the same hypotheses, every nonempty proper subset \(S\subset Q\) has an extension of length at most \(D+n-1\).
+\end{lemma}
+\begin{proof}
+For \(g\in G\) put \(f_g(x)=\one_S(gx)-|S|/n\). For \(t\ge0\) define
+\[
+ V_t=\operatorname{span}_{\mathbb R}
+ \{\,x\mapsto f_g(xu):g\in G,\ |u|\le t\,\},
+ \qquad L(f)=\sum_{x\in Q} f(x).
+\]
+The space \(V_0\) has dimension at least one. If \(V_t=V_{t+1}\), then pullback by every letter preserves \(V_t\), so all later spaces agree with it. A reset word \(u\) with output \(y\) and a \(g\) with \(gy\in S\) give the positive constant \(1-|S|/n\). Thus the spaces eventually leave \(\ker L\). Before they do, each inclusion is strict. Since \(\dim\ker L=n-1\), a generating function has nonzero sum for some \(|u|\le n-1\). For this fixed \(u\) the sums average to zero over \(g\) by~\eqref{avg}. Choose a positive one. The corresponding \(u v_g\) extends \(S\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A singular letter takes two states to the same output. Start from this output singleton and take its inverse image under the letter, at cost one. Prepend extensions to the current word until the inverse image is \(Q\). At any intermediate size \(k\) the two lemmas give a cost of at most
+\[
+ D+1+(n-2)\one_{\{p\mid k\}}.
+\]
+The visited sizes form a strictly increasing subsequence of \(2,\ldots,n-1\). Even when an extension skips several sizes we pay for it only once. The base cost occurs at most \(n-2\) times and the extra cost at most \(\lfloor(n-1)/p\rfloor\) times. Adding the initial letter gives the bound. The resulting word sends every state to the initial singleton.
+\end{proof}
+
+\section{What the cost estimate gives}\label{sec:apply}
+
+\subsection{Translation letters}
+A finite group is a \emph{\Cerny{} group} if the square bound holds for every synchronizing automaton on its elements containing translations by a generating set. In the regular action take \(D\) to be the directed Cayley diameter for such a set \(A\). Each inverse is a nonnegative power of a generator, so positive words suffice.
+
+\begin{corollary}\label{regular}
+Every finite \(p\)-group is a \Cerny{} group. More precisely, for \(n=|G|>1\), if some generator has order \(1<h<n\), then
+\[
+ \rt\le 1+(n-2)(n/p+h+n/h-2)
+ \le 1+(n-2)(2n/p+p-2)\le(n-1)^2 .
+\]
+For elementary abelian \(G\) of order \(n=p^e\), \(e\ge1\), one also has
+\[
+ \rt\le1+(n-2)\bigl(n/p+e(p-1)\bigr).
+\]
+\end{corollary}
+\begin{proof}
+The group of order one uses the empty word. Suppose \(a\in A\) has order \(1<h<n\). Put \(H=\langle a\rangle\). On the \(n/h\) left cosets of \(H\), the directed graph of left multiplication by the generators is strongly connected. A shortest path from \(H\) to \(gH\) has at most \(n/h-1\) edges. Its word acts by a group element \(v\) with \(vH=gH\), so \(g=va^j\) for some \(0\le j<h\). Reading \(j\) copies of the letter for \(a\) followed by that word acts by \(g\) on every state. This gives \(D\le h+n/h-2\). Since \(h,n/h\ge p\), expanding \((h-p)(n/h-p)\ge0\) gives \(h+n/h\le n/p+p\). Also \(n\ge p^2\) gives \(2n/p+p-2\le n\). Apply Theorem~\ref{thm:main}. If no such \(a\) exists, some generator is a full cycle and Dubuc's theorem~\cite{dubuc} applies.
+
+In the elementary abelian case \(A\) contains a basis, and every vector is a sum of at most \(e(p-1)\) basis elements with repetitions. Apply Theorem~\ref{thm:main} again.
+\end{proof}
+For fixed \(p\) the last estimate is \(n^2/p+O_p(n\log n)\). It retains a dependence on the characteristic that the uniform square bound does not express.
+
+\subsection{A nonregular action with small word cost}
+On \(Q=\Fp^2\) consider the permutation letters
+\[
+ a(x,y)=(x+1,y),\qquad b(x,y)=(x,y+x).
+\]
+Let any further letters be singular, and assume the automaton synchronizes. The permutations
+\[
+ T_{i,s,t}(x,y)=(x+i,y+sx+t)\qquad(i,s,t\in\Fp)
+\]
+form a group of order \(p^3\). Indeed, in a composition the parameters \(i,s\) add, and the constant term is the sum of the two constants plus the second slope times the first shift. The parameters are recovered by evaluating at \((0,0)\) and \((1,0)\). Every such permutation is realized by
+\[
+                 a\,b^t\,a^{p-1}\,b^{\,s-t}\,a^i ,
+\]
+where field elements in exponents denote residues between \(0\) and \(p-1\). The first three factors add \(t(x+1)\) to the second coordinate and restore the first. This proves \(D\le4p-3\).
+
+The group contains all translations, so it is transitive. The stabilizer of the origin contains \(b\), and neither single letter is transitive. Thus no subset of the permutation letters generates a regular action on \(Q\). With \(n=p^2\), Theorem~\ref{thm:main} gives
+\[
+              \rt\le1+(p^2-2)(5p-3).
+\]
+This is \(O(n^{3/2})\) as \(p\) grows, and it is below the square bound for \(p\ge5\). The example concerns a sufficient condition for short reset words. It gives no matching lower bound.
+
+\section{Verification and provenance}
+The accompanying \href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/tree/c47051c31680bb51878151d60ead04c0783518d3/cerny/cerny-p-groups}{Lean~4.35.0 project} pins its mathlib revision. In \texttt{Cerny71.TransitiveCost}, \texttt{quick} and \texttt{slow} prove the two extension bounds and \texttt{budget} constructs a reset word with the floor expression of Theorem~\ref{thm:main}. The declaration \texttt{Cerny71.AllPGroups.labelled} separately verifies the regular square bound by the pairing argument of~\cite{previous}. Its full-cycle case uses the one-cluster development related to~\cite{zhu}. The simplification using \(p\mid n\), the refined diameter substitutions and the nonregular example above are paper arguments. The project reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for both principal declarations.
+
+\paragraph{Acknowledgment.}
+I thank Benjamin Steinberg for alerting me to John Thompson's related proof and for putting us in touch.
+
+\paragraph{AI disclosure.}
+OpenAI Codex contributed to the original modular argument, to the counting and transitive-action extension in this revision, and to the examples. It prepared most of the text, wrote the Lean formalization and ran the checks. No human verification of the additions or the Lean code is claimed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{dubuc}
+L. Dubuc, Sur les automates circulaires et la conjecture de \v{C}ern\'y,
+\emph{RAIRO Inform. Th\'eor. Appl.} \textbf{32} (1998), 21--34.
+\url{https://www.numdam.org/item/ITA_1998__32_1-3_21_0/}.
+\bibitem{steinberg}
+B. Steinberg, \Cerny{}'s conjecture and group representation theory,
+\emph{J. Algebraic Combin.} \textbf{31} (2010), 83--109.
+\url{https://arxiv.org/abs/0808.1429}.
+\bibitem{acs}
+J. Ara\'ujo, P. J. Cameron and B. Steinberg, Between primitive and 2-transitive:
+synchronization and its friends, \emph{EMS Surv. Math. Sci.}
+\textbf{4} (2017), 101--184.
+\url{https://ems.press/content/serial-article-files/36997}.
+\bibitem{zhu}
+Y. Zhu, The \Cerny{} conjecture for one-cluster automata via annular spectral descent,
+preprint (2026). \url{https://arxiv.org/abs/2607.19675}.
+\bibitem{thompson} J. Thompson, Regular clusters and the \Cerny{} bound. A proof by returns, free slots and adjugates, preprint (2026).
+\href{https://hexagonmath.org/2611.01512v2}{Hexagon 2611.01512v2}.
+\bibitem{transitive} Y. Zhu, A quadratic upper bound on the reset thresholds of synchronizing automata containing a transitive permutation group, \emph{FSTTCS 2024}, LIPIcs 323, 34:1--34:14. \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2024.34}{doi:10.4230/LIPIcs.FSTTCS.2024.34}.
+\bibitem{previous} X. Su, Every finite \(p\)-group is a \Cerny{} group, earlier version, 2026. \href{https://arxiv.org/abs/2612.02492v2}{arXiv:2612.02492v2}.
+\end{thebibliography}
+\end{document}

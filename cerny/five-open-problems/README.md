@@ -1,5 +1,15 @@
 # Lean proofs on automata and finite matrix semigroups
 
+## Which version to read
+
+These files accompany [the original three notes](https://doi.org/10.5281/zenodo.24707138). They preserve the original statements and source code.
+
+* Start with [the expanded paper on automaton algebras](https://doi.org/10.5281/zenodo.25242807) for the development of the invariant-plane example and the obstruction to a simple synchronized algebra. This directory also preserves the original binary quasi-simple family.
+* Read [the revised matrix mortality paper](https://doi.org/10.5281/zenodo.24784251) for the counterexample to the quadratic bound. It develops the same counterexample as the early note.
+* The packing result in the original collection concerns a different question and remains separately relevant.
+
+## Original declarations
+
 These Lean proofs concern questions about synchronizing automata and finite matrix semigroups related to the Černý conjecture. The general conjecture is outside the scope of these proofs.
 
 | Source question | Result | Main Lean declarations |
