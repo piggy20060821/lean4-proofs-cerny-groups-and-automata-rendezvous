@@ -5,10 +5,14 @@ import CernyPGroups.FastPrice
 import CernyPGroups.LongPrice
 
 /-!
-# Cost of synchronization for a transitive p-group
+# A reproof of John Thompson's reset bound for transitive p-group actions
 
-Counting the exceptional cardinalities gives a quantitative bound
-without assuming a regular action or a bound on the diameter.
+Thompson's 'Cerny.PGroup.reset_bound_of_pgroup_action' proves this bound, including
+the nonregular case, in his formalization dated 30 November 2026.
+https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean#L304-L325
+
+The proof below uses this project's earlier orbit and extension lemmas.
+Its floor expression equals Thompson's bound because p divides the degree.
 -/
 namespace Cerny71.TransitiveCost
 open LivePairs53 (run)

@@ -12,19 +12,19 @@
 \newcommand{\pre}[2]{#1^{-1}(#2)}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\rt}{\operatorname{rt}}
-\hypersetup{pdftitle={Reset lengths for transitive p-group actions},pdfauthor={Xinping Su}}
+\hypersetup{pdftitle={Thompson's reset bound for transitive p-group actions},pdfauthor={Xinping Su}}
 \begin{document}
 \begin{center}
-{\LARGE Reset lengths for transitive \(p\)-group actions\par}
+{\LARGE Thompson's reset bound for transitive \(p\)-group actions\par}
 \vspace{.7em}
 {\large Xinping Su}\\[3pt]
 Independent researcher, Wuhan, China\\[3pt]
 {\small\href{https://orcid.org/0009-0000-5308-3012}{ORCID 0009-0000-5308-3012}\qquad
 \href{mailto:13124268021@163.com}{13124268021@163.com}}\\[3pt]
-29 December 2026
+Expository note \(\cdot\) corrected 29 December 2026
 \end{center}
 \begin{abstract}
-Suppose a finite \(p\)-group acts transitively on the \(n\ge 2\) states of a synchronizing automaton and each group element acts by some word of length at most \(D\). We prove that a word of length at most \(1+(n-2)(D+n/p)\) resets the automaton. At most \(n/p-1\) of the inverse images we enlarge have size divisible by \(p\). At every other size a singular letter followed by a group word suffices. Counting the exceptional sizes gives a bound that also applies to nonregular actions. For the elementary abelian translation group of order \(n=p^e\) we may take \(D=e(p-1)\). A transitive action of degree \(p^2\) with nontrivial stabilizers gives a further application of order \(n^{3/2}\). Lean checks the general length estimate and the previous regular case.
+John Thompson proved that a synchronizing automaton on \(n\ge2\) states has a reset word of length at most \(1+(n-2)(D+n/p)\) if a finite \(p\)-group acts transitively and every group element is realized on all states by a word of length at most \(D\). His Lean formalization covers nonregular actions. We give a proof of his theorem and illustrate the cost parameter on a permutation group of order \(p^3\) acting on \(p^2\) states. The two permutation letters in the example give \(D\le 4p-3\).
 \end{abstract}
 \noindent\textbf{Keywords.} Synchronizing automata, reset threshold, permutation modules, finite \(p\)-groups.\\
 \textbf{MSC 2020.} 68Q45, 20B05, 20D15.
@@ -34,7 +34,7 @@ In a complete deterministic automaton each letter of a finite alphabet is a map 
 
 A group action supplies permutations with which to move a desired output set. The cost of these permutations matters. We count every original letter in a word implementing a group element. One word must agree with the action on \emph{all} states simultaneously. Knowing the shortest paths between individual states would not suffice.
 
-\begin{theorem}\label{thm:main}
+\begin{theorem}[Thompson~{\cite{action}}]\label{thm:main}
 Let \(p\) be prime and let a finite \(p\)-group \(G\) act transitively on the \(n\ge2\) states of a synchronizing automaton. Suppose that for every \(g\in G\) there is a word \(v_g\) of length at most \(D\) with \(xv_g=gx\) for all \(x\in Q\). Then
 \[
  \rt\le 1+(n-2)\bigl(D+1+\lfloor(n-1)/p\rfloor\bigr)
@@ -44,10 +44,11 @@ In particular, \(D\le n-n/p\) suffices for the \Cerny{} bound.
 \end{theorem}
 The equality uses orbit--stabilizer, since \(n\) divides \(|G|\) and \(n>1\). We impose no rank restriction on the other letters. The bound is conditional on the cost \(D\), which can be large.
 
-\paragraph{Scope and earlier results.}
-A group acting transitively with trivial point stabilizers acts \emph{regularly}. In this case the states can be identified with the elements of the group. Steinberg~\cite[Theorem~5.2]{steinberg} proved the \Cerny{} bound for elementary abelian translation groups. See also~\cite[\S9.2]{acs}. Thompson's regular-cluster theorem~\cite[Theorem~1.2]{thompson} gives \((m-1)(n-1)+ms\), with cluster size \(m\) and tail length \(s\). For a regular permutation subalphabet on all states one takes \(m=n\) and \(s=0\), covering the regular conclusion of our earlier preprint~\cite{previous} for arbitrary finite groups. Inverting the state labels changes left translation by \(g\) to right translation by \(g^{-1}\). Zhu~\cite[Theorem~4]{transitive} gives \(2n^2-7n+7\) for a transitive permutation subalphabet when every letter has rank at least \(n-1\).
+\paragraph{Attribution and correction.}
+Thompson's note~\cite[Proposition~4]{pg} gives the formula for regular translations. His Lean theorem~\cite{action} already treats arbitrary transitive actions with the word cost above. The first version of this note cited only his regular-cluster result and missed this stronger overlap. Theorem~\ref{thm:main}, the two extension costs and the count of exceptional sizes are all in his work. The purpose of this note is to explain the argument and illustrate the bound.
 
-The present revision retains the modular argument of~\cite{previous}. There we paired successive enlargements to prove the square bound. Here we count all sizes at which the modular argument might fail. The count yields the explicit term \(n/p\). It also removes the need for a regular action, since every point of a transitive action occurs equally often in a group average. Section~\ref{sec:apply} gives both a regular specialization and a nonregular family.
+\paragraph{Background.}
+A transitive action with trivial point stabilizers is \emph{regular}. Steinberg~\cite[Theorem~5.2]{steinberg} treated elementary abelian translation groups. See also~\cite[\S9.2]{acs}. For regular permutation letters on all states, Thompson~\cite[Theorem~1.2]{thompson} gives the square bound for every finite group. My earlier paper~\cite{previous} treats regular \(p\)-groups by pairing enlargements. For a transitive permutation subalphabet and letters of rank at least \(n-1\), Zhu~\cite[Theorem~4]{transitive} gives \(2n^2-7n+7\).
 
 \section{Enlarging an inverse image}
 A word \(u\) \emph{extends} \(S\subseteq Q\) when \(u^{-1}(S)=\{x:xu\in S\}\) has size greater than \(|S|\). Transitivity gives the identity
@@ -56,6 +57,8 @@ A word \(u\) \emph{extends} \(S\subseteq Q\) when \(u^{-1}(S)=\{x:xu\in S\}\) ha
  \qquad(x\in Q)
 \end{equation}
 for each real-valued function \(f\), since every fiber of \(g\mapsto gx\) has size \(|G|/n\).
+
+We follow Thompson's modular spanning and extension argument~\cite{action,pg}. For the averaging step see also Steinberg~\cite[Lemma~2]{averaging}.
 
 \begin{lemma}\label{lem:module}
 Let a finite \(p\)-group act transitively on a finite set \(X\). If \(S\subseteq X\) and \(p\nmid |S|\), then the indicators of the translates \(gS\) span \(\Fp^X\).
@@ -97,6 +100,8 @@ The visited sizes form a strictly increasing subsequence of \(2,\ldots,n-1\). Ev
 \subsection{Translation letters}
 A finite group is a \emph{\Cerny{} group} if the square bound holds for every synchronizing automaton on its elements containing translations by a generating set. In the regular action take \(D\) to be the directed Cayley diameter for such a set \(A\). Each inverse is a nonnegative power of a generator, so positive words suffice.
 
+The first estimate uses the coset argument of Thompson~\cite[Lemma~5 and Theorem~1]{pg}. The second substitutes the cost of a basis.
+
 \begin{corollary}\label{regular}
 Every finite \(p\)-group is a \Cerny{} group. More precisely, for \(n=|G|>1\), if some generator has order \(1<h<n\), then
 \[
@@ -134,18 +139,26 @@ The group contains all translations, so it is transitive. The stabilizer of the 
 \[
               \rt\le1+(p^2-2)(5p-3).
 \]
-This is \(O(n^{3/2})\) as \(p\) grows, and it is below the square bound for \(p\ge5\). The example concerns a sufficient condition for short reset words. It gives no matching lower bound.
+This is \(O(n^{3/2})\) as \(p\) grows, and it is below the square bound for \(p\ge5\). The translations themselves do form a regular subgroup realized by words. The example illustrates how to count letters, and gives no matching lower bound.
 
 \section{Verification and provenance}
-The accompanying \href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/tree/c47051c31680bb51878151d60ead04c0783518d3/cerny/cerny-p-groups}{Lean~4.35.0 project} pins its mathlib revision. In \texttt{Cerny71.TransitiveCost}, \texttt{quick} and \texttt{slow} prove the two extension bounds and \texttt{budget} constructs a reset word with the floor expression of Theorem~\ref{thm:main}. The declaration \texttt{Cerny71.AllPGroups.labelled} separately verifies the regular square bound by the pairing argument of~\cite{previous}. Its full-cycle case uses the one-cluster development related to~\cite{zhu}. The simplification using \(p\mid n\), the refined diameter substitutions and the nonregular example above are paper arguments. The project reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for both principal declarations.
+The local \href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/tree/c47051c31680bb51878151d60ead04c0783518d3/cerny/cerny-p-groups}{Lean~4.35.0 project} pins its mathlib revision. In \texttt{Cerny71.TransitiveCost}, \texttt{quick} and \texttt{slow} prove the two extension bounds and \texttt{budget} constructs a reset word with the floor expression of Theorem~\ref{thm:main}. The declaration \texttt{Cerny71.AllPGroups.labelled} separately verifies the regular square bound by the pairing argument of~\cite{previous}. Its full-cycle case uses the one-cluster development related to~\cite{zhu}. The simplification using \(p\mid n\), the refined diameter substitutions and the nonregular example above are paper arguments. The project reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for both principal declarations.
 
 \paragraph{Acknowledgment.}
-I thank Benjamin Steinberg for alerting me to John Thompson's related proof and for putting us in touch.
+I thank Benjamin Steinberg for alerting me to John Thompson's work and for putting us in touch.
 
 \paragraph{AI disclosure.}
-OpenAI Codex contributed to the original modular argument, to the counting and transitive-action extension in this revision, and to the examples. It prepared most of the text, wrote the Lean formalization and ran the checks. No human verification of the additions or the Lean code is claimed.
+OpenAI Codex assisted with the arguments and example, drafted most of this note, wrote the local Lean proofs and ran the checks. No human verification of the additions or the code is claimed.
 
-\begin{thebibliography}{9}\raggedright
+\begingroup\small\begin{thebibliography}{99}\raggedright
+\bibitem{action}
+J. Thompson, \emph{Regular clusters and the \Cerny{} bound}, Lean sources, 30 November 2026, commit \href{https://github.com/empath-nirvana/cerny-regular-clusters/commit/6ada23b4160cb8664a949b4fc0df6e8fb6845185}{\texttt{6ada23b}}.
+\href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean\#L304-L325}{\texttt{Cerny.PGroup.reset\_bound\_of\_pgroup\_action}} in \texttt{Extension.lean}, lines 304--325.
+See also \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Spanning.lean}{\texttt{Spanning.lean}}.
+\bibitem{pg}
+J. Thompson, \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/4a50637ff8104272ece4eb07ddc585c41929c3ee/paper/pgroup_cerny.pdf}{\emph{Finite \(p\)-groups are \Cerny{} groups}}, November 2026, historical note, Proposition~4, Lemma~5 and Theorem~1.
+\bibitem{averaging}
+B. Steinberg, The averaging trick and the \Cerny{} conjecture, \emph{Int. J. Found. Comput. Sci.} \textbf{22} (2011), 1697--1706. \href{https://arxiv.org/abs/0910.0410v3}{arXiv:0910.0410v3}.
 \bibitem{dubuc}
 L. Dubuc, Sur les automates circulaires et la conjecture de \v{C}ern\'y,
 \emph{RAIRO Inform. Th\'eor. Appl.} \textbf{32} (1998), 21--34.
@@ -166,5 +179,5 @@ preprint (2026). \url{https://arxiv.org/abs/2607.19675}.
 \href{https://hexagonmath.org/2611.01512v2}{Hexagon 2611.01512v2}.
 \bibitem{transitive} Y. Zhu, A quadratic upper bound on the reset thresholds of synchronizing automata containing a transitive permutation group, \emph{FSTTCS 2024}, LIPIcs 323, 34:1--34:14. \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2024.34}{doi:10.4230/LIPIcs.FSTTCS.2024.34}.
 \bibitem{previous} X. Su, Every finite \(p\)-group is a \Cerny{} group, earlier version, 2026. \href{https://arxiv.org/abs/2612.02492v2}{arXiv:2612.02492v2}.
-\end{thebibliography}
+\end{thebibliography}\endgroup
 \end{document}

@@ -1,8 +1,10 @@
-# Reset lengths for transitive p-group actions
+# Thompson’s reset bound for transitive p-group actions
 
-Xinping Su · [ORCID](https://orcid.org/0009-0000-5308-3012) · Research revision, 29 December 2026
+Xinping Su · [ORCID](https://orcid.org/0009-0000-5308-3012) · Expository note · attribution corrected, 29 December 2026
 
-[Read the revision](paper/transitive-p-group-actions.pdf) · [TeX](paper/main.tex) · [Lean](CernyPGroups/TransitiveCost.lean) · [Kernel replay](verification/TransitiveCost.log)
+[Read the corrected note](paper/transitive-p-group-actions.pdf) · [TeX](paper/main.tex) · [Lean](CernyPGroups/TransitiveCost.lean) · [Kernel replay](verification/TransitiveCost.log)
+
+**Attribution correction.** [John Thompson’s Lean theorem](https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean#L304-L325) in [commit 6ada23b](https://github.com/empath-nirvana/cerny-regular-clusters/commit/6ada23b4160cb8664a949b4fc0df6e8fb6845185), dated 30 November 2026, already proves the full transitive-action result below. See [the word-cost hypothesis](https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean#L174-L175) and [the count of exceptional sizes](https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean#L264-L290). His [historical note](https://github.com/empath-nirvana/cerny-regular-clusters/blob/4a50637ff8104272ece4eb07ddc585c41929c3ee/paper/pgroup_cerny.pdf), Proposition 4, gives the regular case. The first revision here cited only the regular-cluster theorem and missed the direct antecedent. This is a reproof and worked example. No priority is claimed.
 
 If a finite p-group acts transitively on n ≥ 2 states of a synchronizing automaton, and **each group element is realized on all states at once** by a word of length at most D, the reset threshold is at most **1 + (n−2)(D + n/p)**. The further letters can have arbitrary rank. Only n/p−1 intermediate sizes may require the longer extension. Section 3 gives the elementary abelian specialization and a nonregular example on p² states. This result alone does not give a square bound when D is large.
 
@@ -10,7 +12,7 @@ If a finite p-group acts transitively on n ≥ 2 states of a synchronizing autom
 
 ## Relation to the original preprint
 
-[Every finite p-group is a Černý group](https://arxiv.org/abs/2612.02492v2) treats the regular case. [John Thompson, Theorem 1.2](https://hexagonmath.org/pdf/2611.01512v2#page=3) covers its square bound for arbitrary finite groups. The present revision develops the dependence on word length and the extension to transitive actions. It retains the acknowledgment to Benjamin Steinberg.
+[Every finite p-group is a Černý group](https://arxiv.org/abs/2612.02492v2) treats the regular case. [John Thompson, Theorem 1.2](https://hexagonmath.org/pdf/2611.01512v2#page=3) covers its square bound for arbitrary finite groups. Thompson’s p-group note also gives the noncyclic diameter calculation. My earlier argument used paired enlargements. The acknowledgment to Benjamin Steinberg is retained.
 
 Given a finite p-group of order n, use any generating set as translation letters in its regular action. Other letters may be arbitrary. If the automaton synchronizes, it has a reset word of length at most (n−1)². The entry point is [Cerny71.AllPGroups.labelled](CernyPGroups/AllPGroups.lean). Its conclusion constructs a word over the original alphabet. The trivial group is immediate by the empty word.
 

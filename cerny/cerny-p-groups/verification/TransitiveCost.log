@@ -1,4 +1,5 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+compiling CernyPGroups.TransitiveCost f4e1f18e5abd834083b23c46e118df0738e1f61279d5f0e7e5f6ff16fc44a807
 compiling CernyPGroups ffae06dcabbbc994c836fca074ad60fc2ae2dfedbff11b9b3de7d2d79f9e53be
 'Cerny71.AllPGroups.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cerny71.TransitiveCost.budget {A G Q : Type} [Group G] [Fintype G] [Fintype Q] [DecidableEq Q] [MulAction G Q] {p : ℕ}
