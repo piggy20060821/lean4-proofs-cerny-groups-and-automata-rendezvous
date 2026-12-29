@@ -14,7 +14,7 @@ If a finite p-group acts transitively on n ≥ 2 states of a synchronizing autom
 
 [Corrected PDF](paper/regular/Every-finite-p-group-is-a-Cerny-group.pdf) · [TeX](paper/regular/main.tex) · [Original arXiv record](https://arxiv.org/abs/2612.02492)
 
-The first three references in the corrected paper give Thompson’s finite p-group theorem, his regular-cluster theorem and his transitive-action Lean theorem. Section 4 compares the pairing argument with his count of exceptional sizes. No priority is claimed.
+These files document one project. The transitive-action note is a companion exposition and shares the extension lemmas with this preprint. The first three references in the corrected paper give Thompson’s finite p-group theorem, his regular-cluster theorem and his transitive-action Lean theorem. Section 4 compares the pairing argument with his count of exceptional sizes. No priority is claimed.
 
 [Every finite p-group is a Černý group](https://arxiv.org/abs/2612.02492v2) treats the regular case. [John Thompson, Theorem 1.2](https://hexagonmath.org/pdf/2611.01512v2#page=3) covers its square bound for arbitrary finite groups. Thompson’s p-group note also gives the noncyclic diameter calculation. The regular-action proof uses paired enlargements. The acknowledgment to Benjamin Steinberg is retained.
 
@@ -34,4 +34,4 @@ The last command prints the axiom dependencies of both main theorems. The checke
 
 The modular orbit argument is in [ModularOrbit.lean](CernyPGroups/ModularOrbit.lean). The expansion cost bounds are in [FastPrice.lean](CernyPGroups/FastPrice.lean) and [LongPrice.lean](CernyPGroups/LongPrice.lean). The diameter and amortization arguments are in [CayleyDiameter.lean](CernyPGroups/CayleyDiameter.lean) and [PGroupSquare.lean](CernyPGroups/PGroupSquare.lean). The full-cycle case uses the included single-cluster development.
 
-OpenAI Codex helped develop the arguments, drafted the regular-action paper and most of the transitive-action note, wrote the local Lean proofs, ran the checks and assisted with the attribution corrections. No human verification of the revisions or the Lean code is claimed.
+**AI assistance.** OpenAI Codex assisted with problem selection and mathematical arguments. It drafted the regular-action paper and most of the transitive-action note, wrote the local Lean proofs, ran the checks and helped correct the attribution. No human verification of the revisions or the Lean code is claimed.

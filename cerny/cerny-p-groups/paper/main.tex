@@ -48,7 +48,7 @@ The equality uses orbit--stabilizer, since \(n\) divides \(|G|\) and \(n>1\). We
 Thompson's note~\cite[Proposition~4]{pg} gives the formula for regular translations. His Lean theorem~\cite{action} already treats arbitrary transitive actions with the word cost above. The first version of this note cited only his regular-cluster result and missed this stronger overlap. Theorem~\ref{thm:main}, the two extension costs and the count of exceptional sizes are all in his work. The purpose of this note is to explain the argument and illustrate the bound.
 
 \paragraph{Background.}
-A transitive action with trivial point stabilizers is \emph{regular}. Steinberg~\cite[Theorem~5.2]{steinberg} treated elementary abelian translation groups. See also~\cite[\S9.2]{acs}. For regular permutation letters on all states, Thompson~\cite[Theorem~1.2]{thompson} gives the square bound for every finite group. My earlier paper~\cite{previous} treats regular \(p\)-groups by pairing enlargements. For a transitive permutation subalphabet and letters of rank at least \(n-1\), Zhu~\cite[Theorem~4]{transitive} gives \(2n^2-7n+7\).
+A transitive action with trivial point stabilizers is \emph{regular}. Steinberg~\cite[Theorem~5.2]{steinberg} treated elementary abelian translation groups. See also~\cite[\S9.2]{acs}. For regular permutation letters on all states, Thompson~\cite[Theorem~1.2]{thompson} gives the square bound for every finite group. The regular case is also treated by pairing enlargements in~\cite{previous}. This note shares the two extension lemmas with that account. For a transitive permutation subalphabet and letters of rank at least \(n-1\), Zhu~\cite[Theorem~4]{transitive} gives \(2n^2-7n+7\).
 
 \section{Enlarging an inverse image}
 A word \(u\) \emph{extends} \(S\subseteq Q\) when \(u^{-1}(S)=\{x:xu\in S\}\) has size greater than \(|S|\). Transitivity gives the identity
@@ -58,7 +58,7 @@ A word \(u\) \emph{extends} \(S\subseteq Q\) when \(u^{-1}(S)=\{x:xu\in S\}\) ha
 \end{equation}
 for each real-valued function \(f\), since every fiber of \(g\mapsto gx\) has size \(|G|/n\).
 
-We follow Thompson's modular spanning and extension argument~\cite{action,pg}. For the averaging step see also Steinberg~\cite[Lemma~2]{averaging}.
+We follow Thompson's modular spanning and extension argument~\cite{action,pg}. His \texttt{Spanning.lean} gives the same orbit-counting proof as Lemma~\ref{lem:module}. For the averaging step see also Steinberg~\cite[Lemma~2]{averaging}.
 
 \begin{lemma}\label{lem:module}
 Let a finite \(p\)-group act transitively on a finite set \(X\). If \(S\subseteq X\) and \(p\nmid |S|\), then the indicators of the translates \(gS\) span \(\Fp^X\).
@@ -142,19 +142,19 @@ The group contains all translations, so it is transitive. The stabilizer of the 
 This is \(O(n^{3/2})\) as \(p\) grows, and it is below the square bound for \(p\ge5\). The translations themselves do form a regular subgroup realized by words. The example illustrates how to count letters, and gives no matching lower bound.
 
 \section{Verification and provenance}
-The local \href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/tree/c47051c31680bb51878151d60ead04c0783518d3/cerny/cerny-p-groups}{Lean~4.35.0 project} pins its mathlib revision. In \texttt{Cerny71.TransitiveCost}, \texttt{quick} and \texttt{slow} prove the two extension bounds and \texttt{budget} constructs a reset word with the floor expression of Theorem~\ref{thm:main}. The declaration \texttt{Cerny71.AllPGroups.labelled} separately verifies the regular square bound by the pairing argument of~\cite{previous}. Its full-cycle case uses the one-cluster development related to~\cite{zhu}. The simplification using \(p\mid n\), the refined diameter substitutions and the nonregular example above are paper arguments. The project reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for both principal declarations.
+The local \href{https://github.com/piggy20060821/lean4-proofs-cerny-groups-and-automata-rendezvous/tree/38694301f7eef219b2e22910623134caf8006c47/cerny/cerny-p-groups}{Lean~4.35.0 project} pins its mathlib revision. In \texttt{Cerny71.TransitiveCost}, \texttt{quick} and \texttt{slow} prove the two extension bounds and \texttt{budget} constructs a reset word with the floor expression of Theorem~\ref{thm:main}. The declaration \texttt{Cerny71.AllPGroups.labelled} separately verifies the regular square bound by the pairing argument of~\cite{previous}. Its full-cycle case uses the one-cluster development related to~\cite{zhu}. The simplification using \(p\mid n\), the refined diameter substitutions and the nonregular example above are paper arguments. The project reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for both principal declarations.
 
 \paragraph{Acknowledgment.}
 I thank Benjamin Steinberg for alerting me to John Thompson's work and for putting us in touch.
 
-\paragraph{AI disclosure.}
+\paragraph{AI assistance.}
 OpenAI Codex assisted with the arguments and example, drafted most of this note, wrote the local Lean proofs and ran the checks. No human verification of the additions or the code is claimed.
 
 \begingroup\small\begin{thebibliography}{99}\raggedright
 \bibitem{action}
 J. Thompson, \emph{Regular clusters and the \Cerny{} bound}, Lean sources, 30 November 2026, commit \href{https://github.com/empath-nirvana/cerny-regular-clusters/commit/6ada23b4160cb8664a949b4fc0df6e8fb6845185}{\texttt{6ada23b}}.
 \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Extension.lean\#L304-L325}{\texttt{Cerny.PGroup.reset\_bound\_of\_pgroup\_action}} in \texttt{Extension.lean}, lines 304--325.
-See also \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Spanning.lean}{\texttt{Spanning.lean}}.
+See also \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/6ada23b4160cb8664a949b4fc0df6e8fb6845185/Cerny/Historical/PGroup/Spanning.lean\#L28-L105}{\texttt{Spanning.lean}}.
 \bibitem{pg}
 J. Thompson, \href{https://github.com/empath-nirvana/cerny-regular-clusters/blob/4a50637ff8104272ece4eb07ddc585c41929c3ee/paper/pgroup_cerny.pdf}{\emph{Finite \(p\)-groups are \Cerny{} groups}}, November 2026, historical note, Proposition~4, Lemma~5 and Theorem~1.
 \bibitem{averaging}
